@@ -1,0 +1,1787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Details - Dental Management System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100">
+    <!-- Sidebar -->
+    <div class="flex h-screen">
+        <div class="w-64 bg-white shadow-lg">
+            <div class="p-4">
+                <h1 class="text-2xl font-bold text-blue-600">DentalCare</h1>
+            </div>
+            <nav class="mt-4">
+                <a href="index.html" class="flex items-center px-4 py-3 text-gray-700 hover:bg-gray-100">
+                    <i class="fas fa-home w-6"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="appointments.html" class="flex items-center px-4 py-3 text-gray-700 hover:bg-gray-100">
+                    <i class="fas fa-calendar w-6"></i>
+                    <span>Appointments</span>
+                </a>
+                <a href="patients.html" class="flex items-center px-4 py-3 text-gray-700 bg-gray-100">
+                    <i class="fas fa-user w-6"></i>
+                    <span>Patients</span>
+                </a>
+                <a href="treatments.html" class="flex items-center px-4 py-3 text-gray-700 hover:bg-gray-100">
+                    <i class="fas fa-tooth w-6"></i>
+                    <span>Treatments</span>
+                </a>
+                <a href="billing.html" class="flex items-center px-4 py-3 text-gray-700 hover:bg-gray-100">
+                    <i class="fas fa-file-invoice-dollar w-6"></i>
+                    <span>Billing</span>
+                </a>
+                <a href="reports.html" class="flex items-center px-4 py-3 text-gray-700 hover:bg-gray-100">
+                    <i class="fas fa-chart-bar w-6"></i>
+                    <span>Reports</span>
+                </a>
+                <a href="settings.html" class="flex items-center px-4 py-3 text-gray-700 hover:bg-gray-100">
+                    <i class="fas fa-cog w-6"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+        </div>
+
+        <!-- Main Content -->
+        <div class="flex-1 overflow-auto">
+            <!-- Top Navigation -->
+            <header class="bg-white shadow-sm">
+                <div class="flex items-center justify-between px-6 py-4">
+                    <div class="flex items-center space-x-4">
+                        <a href="patients.html" class="text-gray-600 hover:text-gray-800">
+                            <i class="fas fa-arrow-left"></i>
+                        </a>
+                        <h1 class="text-xl font-semibold">Patient Details</h1>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <button onclick="openEditPatientModal()" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+                            <i class="fas fa-edit mr-2"></i>Edit Patient
+                        </button>
+                        <button onclick="openDeletePatientModal()" class="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700">
+                            <i class="fas fa-trash mr-2"></i>Delete Patient
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Patient Content -->
+            <main class="p-6">
+                <!-- Patient Header -->
+                <div class="bg-white rounded-lg shadow mb-6">
+                    <div class="p-6">
+                        <div class="flex items-start space-x-6">
+                            <img src="https://via.placeholder.com/120" alt="Patient" class="w-24 h-24 rounded-full">
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <h2 class="text-2xl font-semibold">John Doe</h2>
+                                        <p class="text-gray-500">ID: #12345</p>
+                                    </div>
+                                    <span class="px-3 py-1 bg-green-100 text-green-600 rounded-full text-sm">Active</span>
+                                </div>
+                                <div class="mt-4 grid grid-cols-2 gap-4">
+                                    <div>
+                                        <p class="text-sm text-gray-500">Email</p>
+                                        <p class="text-gray-900">john.doe@email.com</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm text-gray-500">Phone</p>
+                                        <p class="text-gray-900">+1 234 567 890</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm text-gray-500">Date of Birth</p>
+                                        <p class="text-gray-900">January 15, 1985</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm text-gray-500">Gender</p>
+                                        <p class="text-gray-900">Male</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabs Navigation -->
+                <div class="bg-white rounded-lg shadow mb-6">
+                    <div class="border-b">
+                        <nav class="flex space-x-8 px-6">
+                            <button onclick="switchTab('overview')" class="tab-button active py-4 px-1 border-b-2 border-blue-500 text-blue-600 font-medium">
+                                Overview
+                            </button>
+                            <button onclick="switchTab('treatments')" class="tab-button py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 font-medium">
+                                Treatments
+                            </button>
+                            <button onclick="switchTab('appointments')" class="tab-button py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 font-medium">
+                                Appointments
+                            </button>
+                            <button onclick="switchTab('payments')" class="tab-button py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 font-medium">
+                                Payments
+                            </button>
+                            <button onclick="switchTab('medical')" class="tab-button py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 font-medium">
+                                Medical History
+                            </button>
+                        </nav>
+                    </div>
+                </div>
+
+                <!-- Tab Content -->
+                <div class="tab-content">
+                    <!-- Overview Tab -->
+                    <div id="overview-tab" class="tab-pane">
+                        <div class="grid grid-cols-3 gap-6">
+                            <!-- Quick Stats -->
+                            <div class="bg-white rounded-lg shadow p-6">
+                                <h3 class="text-lg font-semibold mb-4">Quick Stats</h3>
+                                <div class="space-y-4">
+                                    <div>
+                                        <p class="text-sm text-gray-500">Total Treatments</p>
+                                        <p class="text-2xl font-semibold">12</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm text-gray-500">Total Spent</p>
+                                        <p class="text-2xl font-semibold">$2,450.00</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm text-gray-500">Last Visit</p>
+                                        <p class="text-2xl font-semibold">Mar 1, 2024</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Upcoming Appointments -->
+                            <div class="bg-white rounded-lg shadow p-6">
+                                <div class="flex justify-between items-center mb-4">
+                                    <h3 class="text-lg font-semibold">Upcoming Appointments</h3>
+                                    <a href="#" class="text-blue-600 hover:text-blue-800 text-sm">View All</a>
+                                </div>
+                                <div class="space-y-4">
+                                    <div class="flex items-center justify-between p-3 bg-blue-50 rounded-lg">
+                                        <div>
+                                            <p class="font-medium">Regular Check-up</p>
+                                            <p class="text-sm text-gray-500">Mar 15, 2024 at 9:00 AM</p>
+                                        </div>
+                                        <span class="px-2 py-1 bg-blue-100 text-blue-600 rounded-full text-xs">Scheduled</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Recent Payments -->
+                            <div class="bg-white rounded-lg shadow p-6">
+                                <div class="flex justify-between items-center mb-4">
+                                    <h3 class="text-lg font-semibold">Recent Payments</h3>
+                                    <a href="#" class="text-blue-600 hover:text-blue-800 text-sm">View All</a>
+                                </div>
+                                <div class="space-y-4">
+                                    <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                        <div>
+                                            <p class="font-medium">Dental Cleaning</p>
+                                            <p class="text-sm text-gray-500">Mar 1, 2024</p>
+                                        </div>
+                                        <p class="font-medium text-green-600">$100.00</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Treatments Tab -->
+                    <div id="treatments-tab" class="tab-pane hidden">
+                        <div class="bg-white rounded-lg shadow">
+                            <div class="p-6">
+                                <div class="flex justify-between items-center mb-4">
+                                    <h3 class="text-lg font-semibold">Treatment History</h3>
+                                    <button onclick="openNewTreatmentModal()" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+                                        <i class="fas fa-plus mr-2"></i>New Treatment
+                                    </button>
+                                </div>
+                                <div class="overflow-x-auto">
+                                    <table class="w-full">
+                                        <thead>
+                                            <tr class="text-left border-b">
+                                                <th class="pb-3">Treatment</th>
+                                                <th class="pb-3">Date</th>
+                                                <th class="pb-3">Duration</th>
+                                                <th class="pb-3">Price</th>
+                                                <th class="pb-3">Status</th>
+                                                <th class="pb-3">Payment</th>
+                                                <th class="pb-3">Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr class="border-b">
+                                                <td class="py-4">
+                                                    <div class="flex items-center">
+                                                        <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                                                            <i class="fas fa-tooth text-blue-600"></i>
+                                                        </div>
+                                                        <div class="ml-3">
+                                                            <p class="font-medium">Dental Cleaning</p>
+                                                            <p class="text-sm text-gray-500">Regular cleaning and checkup</p>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td class="py-4">
+                                                    <p>Mar 1, 2024</p>
+                                                    <p class="text-sm text-gray-500">9:00 AM</p>
+                                                </td>
+                                                <td class="py-4">60 min</td>
+                                                <td class="py-4">$150.00</td>
+                                                <td class="py-4">
+                                                    <span class="px-2 py-1 bg-green-100 text-green-600 rounded-full text-xs">Completed</span>
+                                                </td>
+                                                <td class="py-4">
+                                                    <span class="px-2 py-1 bg-green-100 text-green-600 rounded-full text-xs">Paid</span>
+                                                </td>
+                                                <td class="py-4">
+                                                    <div class="flex space-x-2">
+                                                        <button onclick="openEditTreatmentModal('1')" class="p-2 text-blue-600 hover:bg-blue-50 rounded-lg">
+                                                            <i class="fas fa-edit"></i>
+                                                        </button>
+                                                        <button onclick="openDeleteTreatmentModal('1')" class="p-2 text-red-600 hover:bg-red-50 rounded-lg">
+                                                            <i class="fas fa-trash"></i>
+                                                        </button>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <!-- Add more treatment rows here -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Appointments Tab -->
+                    <div id="appointments-tab" class="tab-pane hidden">
+                        <div class="bg-white rounded-lg shadow">
+                            <div class="p-6">
+                                <div class="flex justify-between items-center mb-4">
+                                    <h3 class="text-lg font-semibold">Appointments</h3>
+                                    <button onclick="openNewAppointmentModal()" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+                                        <i class="fas fa-plus mr-2"></i>New Appointment
+                                    </button>
+                                </div>
+                                <div class="space-y-4">
+                                    <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                                        <div>
+                                            <p class="font-medium">Regular Check-up</p>
+                                            <p class="text-sm text-gray-500">Mar 15, 2024 at 9:00 AM</p>
+                                        </div>
+                                        <div class="flex items-center space-x-4">
+                                            <span class="px-2 py-1 bg-blue-100 text-blue-600 rounded-full text-xs">Scheduled</span>
+                                            <div class="flex space-x-2">
+                                                <button onclick="openEditAppointmentModal('1')" class="p-2 text-blue-600 hover:bg-blue-50 rounded-lg">
+                                                    <i class="fas fa-edit"></i>
+                                                </button>
+                                                <button onclick="openDeleteAppointmentModal('1')" class="p-2 text-red-600 hover:bg-red-50 rounded-lg">
+                                                    <i class="fas fa-trash"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Payments Tab -->
+                    <div id="payments-tab" class="tab-pane hidden">
+                        <div class="bg-white rounded-lg shadow">
+                            <div class="p-6">
+                                <div class="flex justify-between items-center mb-4">
+                                    <h3 class="text-lg font-semibold">Payment History</h3>
+                                    <button onclick="openNewPaymentModal()" class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700">
+                                        <i class="fas fa-plus mr-2"></i>New Payment
+                                    </button>
+                                </div>
+                                <div class="grid grid-cols-3 gap-4 mb-6">
+                                    <div class="bg-blue-50 p-4 rounded-lg">
+                                        <p class="text-sm text-gray-500">Total Balance</p>
+                                        <p class="text-2xl font-semibold text-blue-600">$2,450.00</p>
+                                    </div>
+                                    <div class="bg-green-50 p-4 rounded-lg">
+                                        <p class="text-sm text-gray-500">Paid Amount</p>
+                                        <p class="text-2xl font-semibold text-green-600">$1,950.00</p>
+                                    </div>
+                                    <div class="bg-yellow-50 p-4 rounded-lg">
+                                        <p class="text-sm text-gray-500">Outstanding</p>
+                                        <p class="text-2xl font-semibold text-yellow-600">$500.00</p>
+                                    </div>
+                                </div>
+                                <div class="overflow-x-auto">
+                                    <table class="w-full">
+                                        <thead>
+                                            <tr class="text-left border-b">
+                                                <th class="pb-3">Date</th>
+                                                <th class="pb-3">Treatment</th>
+                                                <th class="pb-3">Amount</th>
+                                                <th class="pb-3">Method</th>
+                                                <th class="pb-3">Status</th>
+                                                <th class="pb-3">Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr class="border-b">
+                                                <td class="py-4">Mar 1, 2024</td>
+                                                <td class="py-4">Dental Cleaning</td>
+                                                <td class="py-4">$150.00</td>
+                                                <td class="py-4">Credit Card</td>
+                                                <td class="py-4">
+                                                    <span class="px-2 py-1 bg-green-100 text-green-600 rounded-full text-xs">Paid</span>
+                                                </td>
+                                                <td class="py-4">
+                                                    <div class="flex space-x-2">
+                                                        <button onclick="openEditPaymentModal('1')" class="p-2 text-blue-600 hover:bg-blue-50 rounded-lg">
+                                                            <i class="fas fa-edit"></i>
+                                                        </button>
+                                                        <button onclick="openDeletePaymentModal('1')" class="p-2 text-red-600 hover:bg-red-50 rounded-lg">
+                                                            <i class="fas fa-trash"></i>
+                                                        </button>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Medical History Tab -->
+                    <div id="medical-tab" class="tab-pane hidden">
+                        <div class="bg-white rounded-lg shadow">
+                            <div class="p-6">
+                                <div class="flex justify-between items-center mb-4">
+                                    <h3 class="text-lg font-semibold">Medical History</h3>
+                                    <div class="flex space-x-2">
+                                        <button onclick="openEditMedicalHistoryModal()" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+                                            <i class="fas fa-edit mr-2"></i>Edit History
+                                        </button>
+                                        <button onclick="printMedicalHistory()" class="px-4 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700">
+                                            <i class="fas fa-print mr-2"></i>Print History
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-2 gap-6">
+                                    <div>
+                                        <h4 class="font-medium text-gray-900 mb-3">Medical Conditions</h4>
+                                        <div class="space-y-2">
+                                            <div class="flex items-center space-x-2">
+                                                <input type="checkbox" checked disabled class="rounded text-blue-600 focus:ring-blue-500">
+                                                <span class="text-sm text-gray-700">High BP</span>
+                                            </div>
+                                            <div class="flex items-center space-x-2">
+                                                <input type="checkbox" checked disabled class="rounded text-blue-600 focus:ring-blue-500">
+                                                <span class="text-sm text-gray-700">Diabetes</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-medium text-gray-900 mb-3">Allergies</h4>
+                                        <div class="bg-gray-50 p-3 rounded-lg">
+                                            <p class="text-sm text-gray-600">Penicillin, Local Anesthetics</p>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-medium text-gray-900 mb-3">Current Medications</h4>
+                                        <div class="bg-gray-50 p-3 rounded-lg">
+                                            <p class="text-sm text-gray-600">Lisinopril 10mg daily for blood pressure</p>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-medium text-gray-900 mb-3">Additional Notes</h4>
+                                        <div class="bg-gray-50 p-3 rounded-lg">
+                                            <p class="text-sm text-gray-600">Regular check-up every 6 months</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Edit Patient Modal -->
+    <div id="editPatientModal" class="hidden fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full">
+        <div class="relative top-20 mx-auto p-5 border w-[600px] shadow-lg rounded-md bg-white">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-medium text-gray-900">Edit Patient</h3>
+                <button onclick="closeEditPatientModal()" class="text-gray-400 hover:text-gray-500">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="editPatientForm" class="space-y-4">
+                <!-- Personal Information -->
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">First Name</label>
+                        <input type="text" name="firstName" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Last Name</label>
+                        <input type="text" name="lastName" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                </div>
+
+                <!-- Contact Information -->
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                        <input type="email" name="email" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Phone</label>
+                        <input type="tel" name="phone" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                </div>
+
+                <!-- Additional Information -->
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Date of Birth</label>
+                        <input type="date" name="dob" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Gender</label>
+                        <select name="gender" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="">Select Gender</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Address -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Address</label>
+                    <input type="text" name="address" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+
+                <!-- Emergency Contact -->
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Emergency Contact Name</label>
+                        <input type="text" name="emergencyName" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Emergency Contact Phone</label>
+                        <input type="tel" name="emergencyPhone" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                </div>
+
+                <!-- Insurance Information -->
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Insurance Provider</label>
+                        <input type="text" name="insuranceProvider" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Policy Number</label>
+                        <input type="text" name="policyNumber" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                </div>
+
+                <!-- Medical Information -->
+                <div class="space-y-4">
+                    <h4 class="font-medium text-gray-900">Medical History</h4>
+                    
+                    <!-- Chronic Conditions -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="flex items-center space-x-2">
+                                <input type="checkbox" name="highBP" class="rounded text-blue-600 focus:ring-blue-500">
+                                <span class="text-sm text-gray-700">High BP</span>
+                            </label>
+                        </div>
+                        <div>
+                            <label class="flex items-center space-x-2">
+                                <input type="checkbox" name="heartAilment" class="rounded text-blue-600 focus:ring-blue-500">
+                                <span class="text-sm text-gray-700">Heart Ailment</span>
+                            </label>
+                        </div>
+                        <div>
+                            <label class="flex items-center space-x-2">
+                                <input type="checkbox" name="diabetes" class="rounded text-blue-600 focus:ring-blue-500">
+                                <span class="text-sm text-gray-700">Diabetes</span>
+                            </label>
+                        </div>
+                        <div>
+                            <label class="flex items-center space-x-2">
+                                <input type="checkbox" name="asthma" class="rounded text-blue-600 focus:ring-blue-500">
+                                <span class="text-sm text-gray-700">Asthma</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Current Medications -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Current Medications</label>
+                        <textarea name="medications" rows="2" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="List current medications..."></textarea>
+                    </div>
+
+                    <!-- Additional Notes -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Additional Notes</label>
+                        <textarea name="notes" rows="2" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Enter any additional notes..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="flex justify-end space-x-3 pt-4 border-t">
+                    <button type="button" onclick="closeEditPatientModal()" class="px-4 py-2 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300">
+                        Cancel
+                    </button>
+                    <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+                        Save Changes
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Delete Patient Modal -->
+    <div id="deletePatientModal" class="hidden fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full">
+        <div class="relative top-20 mx-auto p-5 border w-[400px] shadow-lg rounded-md bg-white">
+            <div class="text-center">
+                <div class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-red-100 mb-4">
+                    <i class="fas fa-exclamation-triangle text-red-600"></i>
+                </div>
+                <h3 class="text-lg font-medium text-gray-900 mb-2">Delete Patient</h3>
+                <p class="text-sm text-gray-500 mb-4">Are you sure you want to delete this patient? This action cannot be undone and will remove all associated records.</p>
+                <div class="flex justify-center space-x-3">
+                    <button onclick="closeDeletePatientModal()" class="px-4 py-2 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300">
+                        Cancel
+                    </button>
+                    <button onclick="confirmDeletePatient()" class="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700">
+                        Delete
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- New Treatment Modal -->
+    <div id="newTreatmentModal" class="hidden fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full">
+        <div class="relative top-20 mx-auto p-5 border w-[600px] shadow-lg rounded-md bg-white">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-medium text-gray-900">Add New Treatment</h3>
+                <button onclick="closeNewTreatmentModal()" class="text-gray-400 hover:text-gray-500">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="newTreatmentForm" class="space-y-4">
+                <!-- Treatment Selection -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Select Treatment</label>
+                    <select name="treatment" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="">Choose a treatment...</option>
+                        <optgroup label="Preventive Care">
+                            <option value="1">Dental Cleaning - $100</option>
+                            <option value="4">Dental X-Ray - $150</option>
+                        </optgroup>
+                        <optgroup label="Restorative">
+                            <option value="2">Root Canal - $800</option>
+                            <option value="5">Dental Filling - $200</option>
+                        </optgroup>
+                        <optgroup label="Cosmetic">
+                            <option value="3">Teeth Whitening - $300</option>
+                            <option value="6">Dental Veneers - $1000</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                <!-- Teeth Selection -->
+                <div class="teeth-section">
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Select Teeth (Optional)</label>
+                    <input type="hidden" name="selectedTeeth" id="newSelectedTeeth" value="">
+                    <div class="mb-2">
+                        <p class="text-sm text-gray-500">Upper Teeth (1-16, left to right)</p>
+                        <div class="teeth-grid">
+                            <div><div class="tooth-button" data-tooth="1" onclick="toggleTooth(this, 'newSelectedTeeth')">1</div></div>
+                            <div><div class="tooth-button" data-tooth="2" onclick="toggleTooth(this, 'newSelectedTeeth')">2</div></div>
+                            <div><div class="tooth-button" data-tooth="3" onclick="toggleTooth(this, 'newSelectedTeeth')">3</div></div>
+                            <div><div class="tooth-button" data-tooth="4" onclick="toggleTooth(this, 'newSelectedTeeth')">4</div></div>
+                            <div><div class="tooth-button" data-tooth="5" onclick="toggleTooth(this, 'newSelectedTeeth')">5</div></div>
+                            <div><div class="tooth-button" data-tooth="6" onclick="toggleTooth(this, 'newSelectedTeeth')">6</div></div>
+                            <div><div class="tooth-button" data-tooth="7" onclick="toggleTooth(this, 'newSelectedTeeth')">7</div></div>
+                            <div><div class="tooth-button" data-tooth="8" onclick="toggleTooth(this, 'newSelectedTeeth')">8</div></div>
+                            <div><div class="tooth-button" data-tooth="9" onclick="toggleTooth(this, 'newSelectedTeeth')">9</div></div>
+                            <div><div class="tooth-button" data-tooth="10" onclick="toggleTooth(this, 'newSelectedTeeth')">10</div></div>
+                            <div><div class="tooth-button" data-tooth="11" onclick="toggleTooth(this, 'newSelectedTeeth')">11</div></div>
+                            <div><div class="tooth-button" data-tooth="12" onclick="toggleTooth(this, 'newSelectedTeeth')">12</div></div>
+                            <div><div class="tooth-button" data-tooth="13" onclick="toggleTooth(this, 'newSelectedTeeth')">13</div></div>
+                            <div><div class="tooth-button" data-tooth="14" onclick="toggleTooth(this, 'newSelectedTeeth')">14</div></div>
+                            <div><div class="tooth-button" data-tooth="15" onclick="toggleTooth(this, 'newSelectedTeeth')">15</div></div>
+                            <div><div class="tooth-button" data-tooth="16" onclick="toggleTooth(this, 'newSelectedTeeth')">16</div></div>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">Lower Teeth (17-32, left to right)</p>
+                        <div class="teeth-grid">
+                            <div><div class="tooth-button" data-tooth="17" onclick="toggleTooth(this, 'newSelectedTeeth')">17</div></div>
+                            <div><div class="tooth-button" data-tooth="18" onclick="toggleTooth(this, 'newSelectedTeeth')">18</div></div>
+                            <div><div class="tooth-button" data-tooth="19" onclick="toggleTooth(this, 'newSelectedTeeth')">19</div></div>
+                            <div><div class="tooth-button" data-tooth="20" onclick="toggleTooth(this, 'newSelectedTeeth')">20</div></div>
+                            <div><div class="tooth-button" data-tooth="21" onclick="toggleTooth(this, 'newSelectedTeeth')">21</div></div>
+                            <div><div class="tooth-button" data-tooth="22" onclick="toggleTooth(this, 'newSelectedTeeth')">22</div></div>
+                            <div><div class="tooth-button" data-tooth="23" onclick="toggleTooth(this, 'newSelectedTeeth')">23</div></div>
+                            <div><div class="tooth-button" data-tooth="24" onclick="toggleTooth(this, 'newSelectedTeeth')">24</div></div>
+                            <div><div class="tooth-button" data-tooth="25" onclick="toggleTooth(this, 'newSelectedTeeth')">25</div></div>
+                            <div><div class="tooth-button" data-tooth="26" onclick="toggleTooth(this, 'newSelectedTeeth')">26</div></div>
+                            <div><div class="tooth-button" data-tooth="27" onclick="toggleTooth(this, 'newSelectedTeeth')">27</div></div>
+                            <div><div class="tooth-button" data-tooth="28" onclick="toggleTooth(this, 'newSelectedTeeth')">28</div></div>
+                            <div><div class="tooth-button" data-tooth="29" onclick="toggleTooth(this, 'newSelectedTeeth')">29</div></div>
+                            <div><div class="tooth-button" data-tooth="30" onclick="toggleTooth(this, 'newSelectedTeeth')">30</div></div>
+                            <div><div class="tooth-button" data-tooth="31" onclick="toggleTooth(this, 'newSelectedTeeth')">31</div></div>
+                            <div><div class="tooth-button" data-tooth="32" onclick="toggleTooth(this, 'newSelectedTeeth')">32</div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Treatment Details -->
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Treatment Date</label>
+                        <input type="date" name="treatmentDate" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Treatment Time</label>
+                        <input type="time" name="treatmentTime" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                </div>
+
+                <!-- Treatment Status -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Status</label>
+                    <select name="status" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="scheduled">Scheduled</option>
+                        <option value="in_progress">In Progress</option>
+                        <option value="completed">Completed</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                </div>
+
+                <!-- Payment Status -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Payment Status</label>
+                    <select name="paymentStatus" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="unpaid">Unpaid</option>
+                        <option value="partial">Partial</option>
+                        <option value="paid">Paid</option>
+                    </select>
+                </div>
+
+                <!-- Notes -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Notes</label>
+                    <textarea name="notes" rows="2" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Enter any additional notes..."></textarea>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="flex justify-end space-x-3 pt-4 border-t">
+                    <button type="button" onclick="closeNewTreatmentModal()" class="px-4 py-2 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300">
+                        Cancel
+                    </button>
+                    <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+                        Add Treatment
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Treatment Modal -->
+    <div id="editTreatmentModal" class="hidden fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full">
+        <div class="relative top-20 mx-auto p-5 border w-600 shadow-lg rounded-md bg-white">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-medium text-gray-900">Edit Treatment</h3>
+                <button onclick="closeEditTreatmentModal()" class="text-gray-400 hover-text-gray-500">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="editTreatmentForm" class="space-y-4">
+                <!-- Treatment Selection -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Select Treatment</label>
+                    <select name="treatment" required class="w-full px-4 py-2 border rounded-lg focus-outline-none focus-ring-2 focus-ring-blue-500">
+                        <option value="">Choose a treatment...</option>
+                        <optgroup label="Preventive Care">
+                            <option value="1">Dental Cleaning - $100</option>
+                            <option value="4">Dental X-Ray - $150</option>
+                        </optgroup>
+                        <optgroup label="Restorative">
+                            <option value="2">Root Canal - $800</option>
+                            <option value="5">Dental Filling - $200</option>
+                        </optgroup>
+                        <optgroup label="Cosmetic">
+                            <option value="3">Teeth Whitening - $300</option>
+                            <option value="6">Dental Veneers - $1000</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                <!-- Teeth Selection -->
+                <div class="teeth-section">
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Select Teeth (Optional)</label>
+                    <input type="hidden" name="selectedTeeth" id="editSelectedTeeth" value="">
+                    <div class="mb-2">
+                        <p class="text-sm text-gray-500">Upper Teeth (1-16, left to right)</p>
+                        <div class="teeth-grid">
+                            <div><div class="tooth-button" data-tooth="1" onclick="toggleTooth(this, 'editSelectedTeeth')">1</div></div>
+                            <div><div class="tooth-button" data-tooth="2" onclick="toggleTooth(this, 'editSelectedTeeth')">2</div></div>
+                            <div><div class="tooth-button" data-tooth="3" onclick="toggleTooth(this, 'editSelectedTeeth')">3</div></div>
+                            <div><div class="tooth-button" data-tooth="4" onclick="toggleTooth(this, 'editSelectedTeeth')">4</div></div>
+                            <div><div class="tooth-button" data-tooth="5" onclick="toggleTooth(this, 'editSelectedTeeth')">5</div></div>
+                            <div><div class="tooth-button" data-tooth="6" onclick="toggleTooth(this, 'editSelectedTeeth')">6</div></div>
+                            <div><div class="tooth-button" data-tooth="7" onclick="toggleTooth(this, 'editSelectedTeeth')">7</div></div>
+                            <div><div class="tooth-button" data-tooth="8" onclick="toggleTooth(this, 'editSelectedTeeth')">8</div></div>
+                            <div><div class="tooth-button" data-tooth="9" onclick="toggleTooth(this, 'editSelectedTeeth')">9</div></div>
+                            <div><div class="tooth-button" data-tooth="10" onclick="toggleTooth(this, 'editSelectedTeeth')">10</div></div>
+                            <div><div class="tooth-button" data-tooth="11" onclick="toggleTooth(this, 'editSelectedTeeth')">11</div></div>
+                            <div><div class="tooth-button" data-tooth="12" onclick="toggleTooth(this, 'editSelectedTeeth')">12</div></div>
+                            <div><div class="tooth-button" data-tooth="13" onclick="toggleTooth(this, 'editSelectedTeeth')">13</div></div>
+                            <div><div class="tooth-button" data-tooth="14" onclick="toggleTooth(this, 'editSelectedTeeth')">14</div></div>
+                            <div><div class="tooth-button" data-tooth="15" onclick="toggleTooth(this, 'editSelectedTeeth')">15</div></div>
+                            <div><div class="tooth-button" data-tooth="16" onclick="toggleTooth(this, 'editSelectedTeeth')">16</div></div>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">Lower Teeth (17-32, left to right)</p>
+                        <div class="teeth-grid">
+                            <div><div class="tooth-button" data-tooth="17" onclick="toggleTooth(this, 'editSelectedTeeth')">17</div></div>
+                            <div><div class="tooth-button" data-tooth="18" onclick="toggleTooth(this, 'editSelectedTeeth')">18</div></div>
+                            <div><div class="tooth-button" data-tooth="19" onclick="toggleTooth(this, 'editSelectedTeeth')">19</div></div>
+                            <div><div class="tooth-button" data-tooth="20" onclick="toggleTooth(this, 'editSelectedTeeth')">20</div></div>
+                            <div><div class="tooth-button" data-tooth="21" onclick="toggleTooth(this, 'editSelectedTeeth')">21</div></div>
+                            <div><div class="tooth-button" data-tooth="22" onclick="toggleTooth(this, 'editSelectedTeeth')">22</div></div>
+                            <div><div class="tooth-button" data-tooth="23" onclick="toggleTooth(this, 'editSelectedTeeth')">23</div></div>
+                            <div><div class="tooth-button" data-tooth="24" onclick="toggleTooth(this, 'editSelectedTeeth')">24</div></div>
+                            <div><div class="tooth-button" data-tooth="25" onclick="toggleTooth(this, 'editSelectedTeeth')">25</div></div>
+                            <div><div class="tooth-button" data-tooth="26" onclick="toggleTooth(this, 'editSelectedTeeth')">26</div></div>
+                            <div><div class="tooth-button" data-tooth="27" onclick="toggleTooth(this, 'editSelectedTeeth')">27</div></div>
+                            <div><div class="tooth-button" data-tooth="28" onclick="toggleTooth(this, 'editSelectedTeeth')">28</div></div>
+                            <div><div class="tooth-button" data-tooth="29" onclick="toggleTooth(this, 'editSelectedTeeth')">29</div></div>
+                            <div><div class="tooth-button" data-tooth="30" onclick="toggleTooth(this, 'editSelectedTeeth')">30</div></div>
+                            <div><div class="tooth-button" data-tooth="31" onclick="toggleTooth(this, 'editSelectedTeeth')">31</div></div>
+                            <div><div class="tooth-button" data-tooth="32" onclick="toggleTooth(this, 'editSelectedTeeth')">32</div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Treatment Details -->
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Treatment Date</label>
+                        <input type="date" name="treatmentDate" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Treatment Time</label>
+                        <input type="time" name="treatmentTime" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                </div>
+
+                <!-- Treatment Status -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Status</label>
+                    <select name="status" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="scheduled">Scheduled</option>
+                        <option value="in_progress">In Progress</option>
+                        <option value="completed">Completed</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                </div>
+
+                <!-- Payment Status -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Payment Status</label>
+                    <select name="paymentStatus" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="unpaid">Unpaid</option>
+                        <option value="partial">Partial</option>
+                        <option value="paid">Paid</option>
+                    </select>
+                </div>
+
+                <!-- Notes -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Notes</label>
+                    <textarea name="notes" rows="2" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Enter any additional notes..."></textarea>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="flex justify-end space-x-3 pt-4 border-t">
+                    <button type="button" onclick="closeEditTreatmentModal()" class="px-4 py-2 bg-gray-200 text-gray-800 rounded-lg hover-bg-gray-300">
+                        Cancel
+                    </button>
+                    <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover-bg-blue-700">
+                        Update Treatment
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Delete Treatment Modal -->
+    <div id="deleteTreatmentModal" class="hidden fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full">
+        <div class="relative top-20 mx-auto p-5 border w-400 shadow-lg rounded-md bg-white">
+            <div class="text-center">
+                <div class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-red-100 mb-4">
+                    <i class="fas fa-exclamation-triangle text-red-600"></i>
+                </div>
+                <h3 class="text-lg font-medium text-gray-900 mb-2">Delete Treatment</h3>
+                <p class="text-sm text-gray-500 mb-4">Are you sure you want to delete this treatment record? This action cannot be undone.</p>
+                <div class="flex justify-center space-x-3">
+                    <button onclick="closeDeleteTreatmentModal()" class="px-4 py-2 bg-gray-200 text-gray-800 rounded-lg hover-bg-gray-300">
+                        Cancel
+                    </button>
+                    <button onclick="confirmDeleteTreatment()" class="px-4 py-2 bg-red-600 text-white rounded-lg hover-bg-red-700">
+                        Delete
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        /* Tailwind-like utility classes (custom for this artifact) */
+        .hidden { display: none; }
+        .fixed { position: fixed; }
+        .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+        /* .bg-gray-600 { background-color: rgba(75, 85, 99, 1); } */
+        /* .bg-opacity-50 { opacity: 0.5; } */
+        .overflow-y-auto { overflow-y: auto; }
+        .h-full { height: 100%; }
+        .w-full { width: 100%; }
+        .relative { position: relative; }
+        .top-20 { top: 5rem; }
+        .mx-auto { margin-left: auto; margin-right: auto; }
+        .p-5 { padding: 1.25rem; }
+        .border { border-width: 1px; border-color: #e5e7eb; }
+        .w-600 { width: 600px; }
+        .w-400 { width: 400px; }
+        .shadow-lg { box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); }
+        .rounded-md { border-radius: 0.375rem; }
+        .bg-white { background-color: #fff; }
+        .flex { display: flex; }
+        .justify-between { justify-content: space-between; }
+        .justify-center { justify-content: center; }
+        .items-center { align-items: center; }
+        .mb-4 { margin-bottom: 1rem; }
+        .text-lg { font-size: 1.125rem; }
+        .font-medium { font-weight: 500; }
+        .text-gray-900 { color: #111827; }
+        .text-gray-400 { color: #9ca3af; }
+        .hover-text-gray-500:hover { color: #6b7280; }
+        .space-y-4 > * + * { margin-top: 1rem; }
+        .block { display: block; }
+        .text-sm { font-size: 0.875rem; }
+        .text-gray-700 { color: #374151; }
+        .mb-1 { margin-bottom: 0.25rem; }
+        .w-full { width: 100%; }
+        .px-4 { padding-left: 1rem; padding-right: 1rem; }
+        .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+        .border { border-width: 1px; border-color: #e5e7eb; }
+        .rounded-lg { border-radius: 0.5rem; }
+        .focus-outline-none { outline: none; }
+        .focus-ring-2 { box-shadow: 0 0 0 2px; }
+        .focus-ring-blue-500 { box-shadow: 0 0 0 2px #3b82f6; }
+        .grid { display: grid; }
+        .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .gap-4 { gap: 1rem; }
+        .pt-4 { padding-top: 1rem; }
+        .border-t { border-top-width: 1px; border-color: #e5e7eb; }
+        .space-x-3 > * + * { margin-left: 0.75rem; }
+        .bg-gray-200 { background-color: #e5e7eb; }
+        .text-gray-800 { color: #1f2937; }
+        .hover-bg-gray-300:hover { background-color: #d1d5db; }
+        .bg-blue-600 { background-color: #2563eb; }
+        .text-white { color: #fff; }
+        .hover-bg-blue-700:hover { background-color: #1d4ed8; }
+        .bg-red-100 { background-color: #fee2e2; }
+        .text-red-600 { color: #dc2626; }
+        .h-12 { height: 3rem; }
+        .w-12 { width: 3rem; }
+        .rounded-full { border-radius: 9999px; }
+        .mb-2 { margin-bottom: 0.5rem; }
+        .text-center { text-align: center; }
+        .text-gray-500 { color: #6b7280; }
+        .bg-red-600 { background-color: #dc2626; }
+        .hover-bg-red-700:hover { background-color: #b91c1c; }
+
+        /* Teeth Selection Styles */
+        .teeth-grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 0.25rem; }
+        .tooth-button { 
+            padding: 0.5rem; 
+            text-align: center; 
+            border: 1px solid #e5e7eb; 
+            border-radius: 0.25rem; 
+            cursor: pointer; 
+            background-color: #f9fafb; 
+            font-size: 0.75rem; 
+        }
+        .tooth-button:hover { background-color: #e5e7eb; }
+        .tooth-selected { background-color: #3b82f6; color: #fff; border-color: #2563eb; }
+        .tooth-label { font-size: 0.75rem; color: #6b7280; text-align: center; }
+        .teeth-section { border-top: 1px solid #e5e7eb; padding-top: 1rem; }
+    </style>
+
+    <!-- New Appointment Modal -->
+    <div id="newAppointmentModal" class="hidden fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full">
+        <div class="relative top-20 mx-auto p-5 border w-[600px] shadow-lg rounded-md bg-white">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-medium text-gray-900">New Appointment</h3>
+                <button onclick="closeNewAppointmentModal()" class="text-gray-400 hover:text-gray-500">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="newAppointmentForm" class="space-y-4">
+                <!-- Appointment Type -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Appointment Type</label>
+                    <select name="appointmentType" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="">Select type...</option>
+                        <option value="checkup">Regular Check-up</option>
+                        <option value="cleaning">Dental Cleaning</option>
+                        <option value="consultation">Consultation</option>
+                        <option value="treatment">Treatment</option>
+                    </select>
+                </div>
+
+                <!-- Date and Time -->
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Date</label>
+                        <input type="date" name="appointmentDate" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Time</label>
+                        <input type="time" name="appointmentTime" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                </div>
+
+                <!-- Duration -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Duration</label>
+                    <select name="duration" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="30">30 minutes</option>
+                        <option value="60">1 hour</option>
+                        <option value="90">1.5 hours</option>
+                        <option value="120">2 hours</option>
+                    </select>
+                </div>
+
+                <!-- Notes -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Notes</label>
+                    <textarea name="notes" rows="2" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Enter any additional notes..."></textarea>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="flex justify-end space-x-3 pt-4 border-t">
+                    <button type="button" onclick="closeNewAppointmentModal()" class="px-4 py-2 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300">
+                        Cancel
+                    </button>
+                    <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+                        Schedule Appointment
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Appointment Modal -->
+    <div id="editAppointmentModal" class="hidden fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full">
+        <div class="relative top-20 mx-auto p-5 border w-[600px] shadow-lg rounded-md bg-white">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-medium text-gray-900">Edit Appointment</h3>
+                <button onclick="closeEditAppointmentModal()" class="text-gray-400 hover:text-gray-500">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="editAppointmentForm" class="space-y-4">
+                <!-- Appointment Type -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Appointment Type</label>
+                    <select name="appointmentType" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="">Select type...</option>
+                        <option value="checkup">Regular Check-up</option>
+                        <option value="cleaning">Dental Cleaning</option>
+                        <option value="consultation">Consultation</option>
+                        <option value="treatment">Treatment</option>
+                    </select>
+                </div>
+
+                <!-- Date and Time -->
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Date</label>
+                        <input type="date" name="appointmentDate" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Time</label>
+                        <input type="time" name="appointmentTime" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                </div>
+
+                <!-- Duration -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Duration</label>
+                    <select name="duration" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="30">30 minutes</option>
+                        <option value="60">1 hour</option>
+                        <option value="90">1.5 hours</option>
+                        <option value="120">2 hours</option>
+                    </select>
+                </div>
+
+                <!-- Status -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Status</label>
+                    <select name="status" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="scheduled">Scheduled</option>
+                        <option value="confirmed">Confirmed</option>
+                        <option value="completed">Completed</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                </div>
+
+                <!-- Notes -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Notes</label>
+                    <textarea name="notes" rows="2" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Enter any additional notes..."></textarea>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="flex justify-end space-x-3 pt-4 border-t">
+                    <button type="button" onclick="closeEditAppointmentModal()" class="px-4 py-2 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300">
+                        Cancel
+                    </button>
+                    <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+                        Update Appointment
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Delete Appointment Modal -->
+    <div id="deleteAppointmentModal" class="hidden fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full">
+        <div class="relative top-20 mx-auto p-5 border w-[400px] shadow-lg rounded-md bg-white">
+            <div class="text-center">
+                <div class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-red-100 mb-4">
+                    <i class="fas fa-exclamation-triangle text-red-600"></i>
+                </div>
+                <h3 class="text-lg font-medium text-gray-900 mb-2">Delete Appointment</h3>
+                <p class="text-sm text-gray-500 mb-4">Are you sure you want to delete this appointment? This action cannot be undone.</p>
+                <div class="flex justify-center space-x-3">
+                    <button onclick="closeDeleteAppointmentModal()" class="px-4 py-2 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300">
+                        Cancel
+                    </button>
+                    <button onclick="confirmDeleteAppointment()" class="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700">
+                        Delete
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- New Payment Modal -->
+    <div id="newPaymentModal" class="hidden fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full">
+        <div class="relative top-20 mx-auto p-5 border w-[600px] shadow-lg rounded-md bg-white">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-medium text-gray-900">New Payment</h3>
+                <button onclick="closeNewPaymentModal()" class="text-gray-400 hover:text-gray-500">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="newPaymentForm" class="space-y-4">
+                <!-- Payment Details -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Amount</label>
+                    <div class="relative">
+                        <span class="absolute left-3 top-2 text-gray-500">$</span>
+                        <input type="number" name="amount" required step="0.01" class="w-full pl-8 pr-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Payment Method</label>
+                    <select name="paymentMethod" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="">Select Payment Method</option>
+                        <option value="credit_card">Credit Card</option>
+                        <option value="debit_card">Debit Card</option>
+                        <option value="cash">Cash</option>
+                        <option value="insurance">Insurance</option>
+                        <option value="bank_transfer">Bank Transfer</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Payment Date</label>
+                    <input type="date" name="paymentDate" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Notes</label>
+                    <textarea name="notes" rows="2" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Enter any additional notes..."></textarea>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="flex justify-end space-x-3 pt-4 border-t">
+                    <button type="button" onclick="closeNewPaymentModal()" class="px-4 py-2 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300">
+                        Cancel
+                    </button>
+                    <button type="submit" class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700">
+                        Process Payment
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Payment Modal -->
+    <div id="editPaymentModal" class="hidden fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full">
+        <div class="relative top-20 mx-auto p-5 border w-[600px] shadow-lg rounded-md bg-white">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-medium text-gray-900">Edit Payment</h3>
+                <button onclick="closeEditPaymentModal()" class="text-gray-400 hover:text-gray-500">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="editPaymentForm" class="space-y-4">
+                <!-- Payment Details -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Amount</label>
+                    <div class="relative">
+                        <span class="absolute left-3 top-2 text-gray-500">$</span>
+                        <input type="number" name="amount" required step="0.01" class="w-full pl-8 pr-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Payment Method</label>
+                    <select name="paymentMethod" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="">Select Payment Method</option>
+                        <option value="credit_card">Credit Card</option>
+                        <option value="debit_card">Debit Card</option>
+                        <option value="cash">Cash</option>
+                        <option value="insurance">Insurance</option>
+                        <option value="bank_transfer">Bank Transfer</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Payment Date</label>
+                    <input type="date" name="paymentDate" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Status</label>
+                    <select name="status" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="pending">Pending</option>
+                        <option value="completed">Completed</option>
+                        <option value="failed">Failed</option>
+                        <option value="refunded">Refunded</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Notes</label>
+                    <textarea name="notes" rows="2" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Enter any additional notes..."></textarea>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="flex justify-end space-x-3 pt-4 border-t">
+                    <button type="button" onclick="closeEditPaymentModal()" class="px-4 py-2 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300">
+                        Cancel
+                    </button>
+                    <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+                        Update Payment
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Delete Payment Modal -->
+    <div id="deletePaymentModal" class="hidden fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full">
+        <div class="relative top-20 mx-auto p-5 border w-[400px] shadow-lg rounded-md bg-white">
+            <div class="text-center">
+                <div class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-red-100 mb-4">
+                    <i class="fas fa-exclamation-triangle text-red-600"></i>
+                </div>
+                <h3 class="text-lg font-medium text-gray-900 mb-2">Delete Payment</h3>
+                <p class="text-sm text-gray-500 mb-4">Are you sure you want to delete this payment record? This action cannot be undone.</p>
+                <div class="flex justify-center space-x-3">
+                    <button onclick="closeDeletePaymentModal()" class="px-4 py-2 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300">
+                        Cancel
+                    </button>
+                    <button onclick="confirmDeletePayment()" class="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700">
+                        Delete
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Medical History Modal -->
+    <div id="editMedicalHistoryModal" class="hidden fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full">
+        <div class="relative top-20 mx-auto p-5 border w-[600px] shadow-lg rounded-md bg-white">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-medium text-gray-900">Edit Medical History</h3>
+                <button onclick="closeEditMedicalHistoryModal()" class="text-gray-400 hover:text-gray-500">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="editMedicalHistoryForm" class="space-y-4">
+                <!-- Medical Conditions -->
+                <div>
+                    <h4 class="font-medium text-gray-900 mb-3">Medical Conditions</h4>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="flex items-center space-x-2">
+                                <input type="checkbox" name="highBP" class="rounded text-blue-600 focus:ring-blue-500">
+                                <span class="text-sm text-gray-700">High BP</span>
+                            </label>
+                        </div>
+                        <div>
+                            <label class="flex items-center space-x-2">
+                                <input type="checkbox" name="heartAilment" class="rounded text-blue-600 focus:ring-blue-500">
+                                <span class="text-sm text-gray-700">Heart Ailment</span>
+                            </label>
+                        </div>
+                        <div>
+                            <label class="flex items-center space-x-2">
+                                <input type="checkbox" name="diabetes" class="rounded text-blue-600 focus:ring-blue-500">
+                                <span class="text-sm text-gray-700">Diabetes</span>
+                            </label>
+                        </div>
+                        <div>
+                            <label class="flex items-center space-x-2">
+                                <input type="checkbox" name="asthma" class="rounded text-blue-600 focus:ring-blue-500">
+                                <span class="text-sm text-gray-700">Asthma</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Allergies -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Allergies</label>
+                    <textarea name="allergies" rows="2" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="List any allergies..."></textarea>
+                </div>
+
+                <!-- Current Medications -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Current Medications</label>
+                    <textarea name="medications" rows="2" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="List current medications..."></textarea>
+                </div>
+
+                <!-- Additional Notes -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Additional Notes</label>
+                    <textarea name="notes" rows="2" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Enter any additional notes..."></textarea>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="flex justify-end space-x-3 pt-4 border-t">
+                    <button type="button" onclick="closeEditMedicalHistoryModal()" class="px-4 py-2 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300">
+                        Cancel
+                    </button>
+                    <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+                        Save Changes
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Print Medical History Form -->
+    <div id="printMedicalHistoryForm" class="hidden">
+        <div class="print-container" style="width: 210mm; min-height: 297mm; padding: 20mm; margin: 0 auto; background: white;">
+            <div class="print-header" style="text-align: center; margin-bottom: 20px;">
+                <h1 style="font-size: 24px; margin-bottom: 5px;">DentalCare Medical History</h1>
+                <p style="font-size: 14px; color: #666;">Patient Medical Information</p>
+            </div>
+            
+            <div class="patient-info" style="margin-bottom: 20px;">
+                <h2 style="font-size: 18px; margin-bottom: 10px;">Patient Information</h2>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div>
+                        <p><strong>Name:</strong> <span id="printPatientName">John Doe</span></p>
+                        <p><strong>ID:</strong> <span id="printPatientId">#12345</span></p>
+                        <p><strong>Date of Birth:</strong> <span id="printPatientDOB">January 15, 1985</span></p>
+                    </div>
+                    <div>
+                        <p><strong>Gender:</strong> <span id="printPatientGender">Male</span></p>
+                        <p><strong>Phone:</strong> <span id="printPatientPhone">+1 234 567 890</span></p>
+                        <p><strong>Email:</strong> <span id="printPatientEmail">john.doe@email.com</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="medical-conditions" style="margin-bottom: 20px;">
+                <h2 style="font-size: 18px; margin-bottom: 10px;">Medical Conditions</h2>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div>
+                        <p><strong>High Blood Pressure:</strong> <span id="printHighBP">Yes</span></p>
+                        <p><strong>Heart Ailment:</strong> <span id="printHeartAilment">No</span></p>
+                    </div>
+                    <div>
+                        <p><strong>Diabetes:</strong> <span id="printDiabetes">Yes</span></p>
+                        <p><strong>Asthma:</strong> <span id="printAsthma">No</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="allergies" style="margin-bottom: 20px;">
+                <h2 style="font-size: 18px; margin-bottom: 10px;">Allergies</h2>
+                <p id="printAllergies">Penicillin, Local Anesthetics</p>
+            </div>
+
+            <div class="medications" style="margin-bottom: 20px;">
+                <h2 style="font-size: 18px; margin-bottom: 10px;">Current Medications</h2>
+                <p id="printMedications">Lisinopril 10mg daily for blood pressure</p>
+            </div>
+
+            <div class="notes" style="margin-bottom: 20px;">
+                <h2 style="font-size: 18px; margin-bottom: 10px;">Additional Notes</h2>
+                <p id="printNotes">Regular check-up every 6 months</p>
+            </div>
+
+            <div class="footer" style="margin-top: 40px; border-top: 1px solid #ccc; padding-top: 20px;">
+                <p style="text-align: center; font-size: 12px; color: #666;">
+                    This document was generated on <span id="printDate"></span>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #printMedicalHistoryForm, #printMedicalHistoryForm * {
+                visibility: visible;
+            }
+            #printMedicalHistoryForm {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 210mm;
+                min-height: 297mm;
+            }
+            .print-container {
+                padding: 20mm;
+                margin: 0;
+            }
+        }
+    </style>
+
+    <script>
+        // Tab switching functionality
+        function switchTab(tabName) {
+            // Hide all tab panes
+            document.querySelectorAll('.tab-pane').forEach(pane => {
+                pane.classList.add('hidden');
+            });
+            
+            // Remove active class from all tab buttons
+            document.querySelectorAll('.tab-button').forEach(button => {
+                button.classList.remove('active', 'border-blue-500', 'text-blue-600');
+                button.classList.add('border-transparent', 'text-gray-500');
+            });
+            
+            // Show selected tab pane
+            document.getElementById(`${tabName}-tab`).classList.remove('hidden');
+            
+            // Add active class to selected tab button
+            const activeButton = document.querySelector(`[onclick="switchTab('${tabName}')"]`);
+            activeButton.classList.add('active', 'border-blue-500', 'text-blue-600');
+            activeButton.classList.remove('border-transparent', 'text-gray-500');
+        }
+
+        // Initialize with overview tab active
+        document.addEventListener('DOMContentLoaded', function() {
+            switchTab('overview');
+        });
+
+        // Edit Patient Modal Functions
+        function openEditPatientModal() {
+            document.getElementById('editPatientModal').classList.remove('hidden');
+        }
+
+        function closeEditPatientModal() {
+            document.getElementById('editPatientModal').classList.add('hidden');
+        }
+
+        // Delete Patient Modal Functions
+        function openDeletePatientModal() {
+            document.getElementById('deletePatientModal').classList.remove('hidden');
+        }
+
+        function closeDeletePatientModal() {
+            document.getElementById('deletePatientModal').classList.add('hidden');
+        }
+
+        function confirmDeletePatient() {
+            // Here you would handle the patient deletion
+            alert('Patient deleted successfully!');
+            window.location.href = 'patients.html';
+        }
+
+        // Modal Functions (from your previous input)
+        function openNewTreatmentModal() {
+            document.getElementById('newTreatmentModal').classList.remove('hidden');
+            // Reset teeth selection
+            resetTeethSelection('newSelectedTeeth');
+        }
+
+        function closeNewTreatmentModal() {
+            document.getElementById('newTreatmentModal').classList.add('hidden');
+        }
+
+        function openEditTreatmentModal(treatmentId) {
+            const modal = document.getElementById('editTreatmentModal');
+            const form = document.getElementById('editTreatmentForm');
+            
+            // Reset teeth selection
+            resetTeethSelection('editSelectedTeeth');
+            
+            // Example of populating form data (replace with actual data fetching)
+            form.elements['treatment'].value = '1'; // Example treatment ID
+            form.elements['treatmentDate'].value = '2024-03-15'; // Example date
+            form.elements['treatmentTime'].value = '09:00'; // Example time
+            form.elements['status'].value = 'completed'; // Example status
+            form.elements['paymentStatus'].value = 'paid'; // Example payment status
+            form.elements['notes'].value = 'Regular cleaning completed successfully.'; // Example notes
+            // Example teeth selection (replace with actual data)
+            const exampleSelectedTeeth = ['1', '3', '14'];
+            form.elements['selectedTeeth'].value = exampleSelectedTeeth.join(',');
+            exampleSelectedTeeth.forEach(tooth => {
+                const button = document.querySelector(`#editTreatmentModal .tooth-button[data-tooth="${tooth}"]`);
+                if (button) button.classList.add('tooth-selected');
+            });
+            
+            modal.classList.remove('hidden');
+        }
+
+        function closeEditTreatmentModal() {
+            document.getElementById('editTreatmentModal').classList.add('hidden');
+        }
+
+        function openDeleteTreatmentModal(treatmentId) {
+            document.getElementById('deleteTreatmentModal').classList.remove('hidden');
+        }
+
+        function closeDeleteTreatmentModal() {
+            document.getElementById('deleteTreatmentModal').classList.add('hidden');
+        }
+
+        // Placeholder for delete confirmation (not implemented)
+        function confirmDeleteTreatment() {
+            // Implement actual delete logic here
+            closeDeleteTreatmentModal();
+        }
+
+        // Teeth Selection Logic
+        function toggleTooth(button, inputId) {
+            const tooth = button.getAttribute('data-tooth');
+            const input = document.getElementById(inputId);
+            let selectedTeeth = input.value ? input.value.split(',') : [];
+            
+            if (selectedTeeth.includes(tooth)) {
+                selectedTeeth = selectedTeeth.filter(t => t !== tooth);
+                button.classList.remove('tooth-selected');
+            } else {
+                selectedTeeth.push(tooth);
+                button.classList.add('tooth-selected');
+            }
+            
+            input.value = selectedTeeth.sort((a, b) => Number(a) - Number(b)).join(',');
+        }
+
+        function resetTeethSelection(inputId) {
+            const input = document.getElementById(inputId);
+            input.value = '';
+            const buttons = document.querySelectorAll(`#${inputId === 'newSelectedTeeth' ? 'newTreatmentModal' : 'editTreatmentModal'} .tooth-button`);
+            buttons.forEach(button => button.classList.remove('tooth-selected'));
+        }
+
+        // New Appointment Modal Functions
+        function openNewAppointmentModal() {
+            document.getElementById('newAppointmentModal').classList.remove('hidden');
+        }
+
+        function closeNewAppointmentModal() {
+            document.getElementById('newAppointmentModal').classList.add('hidden');
+        }
+
+        // Edit Appointment Modal Functions
+        function openEditAppointmentModal(appointmentId) {
+            // Here you would typically fetch the appointment data and populate the form
+            const modal = document.getElementById('editAppointmentModal');
+            const form = document.getElementById('editAppointmentForm');
+            
+            // Example of populating form data (replace with actual data fetching)
+            form.elements['appointmentType'].value = 'checkup'; // Example appointment type
+            form.elements['appointmentDate'].value = '2024-03-15'; // Example date
+            form.elements['appointmentTime'].value = '09:00'; // Example time
+            form.elements['duration'].value = '60'; // Example duration
+            form.elements['status'].value = 'scheduled'; // Example status
+            form.elements['notes'].value = 'Regular check-up appointment.'; // Example notes
+            
+            modal.classList.remove('hidden');
+        }
+
+        function closeEditAppointmentModal() {
+            document.getElementById('editAppointmentModal').classList.add('hidden');
+        }
+
+        // Delete Appointment Modal Functions
+        function openDeleteAppointmentModal(appointmentId) {
+            document.getElementById('deleteAppointmentModal').classList.remove('hidden');
+        }
+
+        function closeDeleteAppointmentModal() {
+            document.getElementById('deleteAppointmentModal').classList.add('hidden');
+        }
+
+        function confirmDeleteAppointment() {
+            // Here you would handle the appointment deletion
+            alert('Appointment deleted successfully!');
+            closeDeleteAppointmentModal();
+        }
+
+        // New Payment Modal Functions
+        function openNewPaymentModal() {
+            document.getElementById('newPaymentModal').classList.remove('hidden');
+        }
+
+        function closeNewPaymentModal() {
+            document.getElementById('newPaymentModal').classList.add('hidden');
+        }
+
+        // Edit Payment Modal Functions
+        function openEditPaymentModal(paymentId) {
+            // Here you would typically fetch the payment data and populate the form
+            const modal = document.getElementById('editPaymentModal');
+            const form = document.getElementById('editPaymentForm');
+            
+            // Example of populating form data (replace with actual data fetching)
+            form.elements['amount'].value = '150.00'; // Example amount
+            form.elements['paymentMethod'].value = 'credit_card'; // Example payment method
+            form.elements['paymentDate'].value = '2024-03-15'; // Example date
+            form.elements['status'].value = 'completed'; // Example status
+            form.elements['notes'].value = 'Payment for dental cleaning.'; // Example notes
+            
+            modal.classList.remove('hidden');
+        }
+
+        function closeEditPaymentModal() {
+            document.getElementById('editPaymentModal').classList.add('hidden');
+        }
+
+        // Delete Payment Modal Functions
+        function openDeletePaymentModal(paymentId) {
+            document.getElementById('deletePaymentModal').classList.remove('hidden');
+        }
+
+        function closeDeletePaymentModal() {
+            document.getElementById('deletePaymentModal').classList.add('hidden');
+        }
+
+        function confirmDeletePayment() {
+            // Here you would handle the payment deletion
+            alert('Payment deleted successfully!');
+            closeDeletePaymentModal();
+        }
+
+        // Close modals when clicking outside
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.add('hidden');
+                }
+            });
+        });
+
+        // Form Submissions
+        document.getElementById('editPatientForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Here you would handle the form submission
+            alert('Patient information updated successfully!');
+            closeEditPatientModal();
+        });
+
+        document.getElementById('newTreatmentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const form = e.target;
+            
+            // Basic validation
+            if (!form.elements['treatment'].value) {
+                alert('Please select a treatment');
+                return;
+            }
+            if (!form.elements['treatmentDate'].value) {
+                alert('Please select a treatment date');
+                return;
+            }
+            if (!form.elements['treatmentTime'].value) {
+                alert('Please select a treatment time');
+                return;
+            }
+            if (!form.elements['status'].value) {
+                alert('Please select a status');
+                return;
+            }
+            if (!form.elements['paymentStatus'].value) {
+                alert('Please select a payment status');
+                return;
+            }
+
+            // Get the selected treatment price
+            const treatmentSelect = form.elements['treatment'];
+            const selectedOption = treatmentSelect.options[treatmentSelect.selectedIndex];
+            const priceMatch = selectedOption.text.match(/\$(\d+)/);
+            const price = priceMatch ? priceMatch[1] : '0';
+
+            // Get selected teeth
+            const selectedTeeth = form.elements['selectedTeeth'].value;
+
+            // Create treatment data object
+            const treatmentData = {
+                treatment: form.elements['treatment'].value,
+                treatmentName: selectedOption.text,
+                price: price,
+                date: form.elements['treatmentDate'].value,
+                time: form.elements['treatmentTime'].value,
+                status: form.elements['status'].value,
+                paymentStatus: form.elements['paymentStatus'].value,
+                notes: form.elements['notes'].value,
+                selectedTeeth: selectedTeeth
+            };
+
+            // Here you would typically send this data to your backend
+            console.log('Treatment data:', treatmentData);
+            
+            // Show success message
+            alert('Treatment added successfully!');
+            closeNewTreatmentModal();
+        });
+
+        document.getElementById('newAppointmentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Here you would handle the form submission
+            alert('Appointment scheduled successfully!');
+            closeNewAppointmentModal();
+        });
+
+        document.getElementById('newPaymentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Here you would handle the form submission
+            alert('Payment processed successfully!');
+            closeNewPaymentModal();
+        });
+
+        // Add form submission handler for edit treatment
+        document.getElementById('editTreatmentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Here you would handle the form submission
+            alert('Treatment updated successfully!');
+            closeEditTreatmentModal();
+        });
+
+        // Add form submission handler for edit appointment
+        document.getElementById('editAppointmentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Here you would handle the form submission
+            alert('Appointment updated successfully!');
+            closeEditAppointmentModal();
+        });
+
+        // Add form submission handler for edit payment
+        document.getElementById('editPaymentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Here you would handle the form submission
+            alert('Payment updated successfully!');
+            closeEditPaymentModal();
+        });
+
+        // Edit Medical History Modal Functions
+        function openEditMedicalHistoryModal() {
+            const modal = document.getElementById('editMedicalHistoryModal');
+            const form = document.getElementById('editMedicalHistoryForm');
+            
+            // Example of populating form data (replace with actual data fetching)
+            form.elements['highBP'].checked = true; // Example: patient has high BP
+            form.elements['diabetes'].checked = true; // Example: patient has diabetes
+            form.elements['allergies'].value = 'Penicillin, Local Anesthetics'; // Example allergies
+            form.elements['medications'].value = 'Lisinopril 10mg daily for blood pressure'; // Example medications
+            form.elements['notes'].value = 'Regular check-up every 6 months'; // Example notes
+            
+            modal.classList.remove('hidden');
+        }
+
+        function closeEditMedicalHistoryModal() {
+            document.getElementById('editMedicalHistoryModal').classList.add('hidden');
+        }
+
+        // Add form submission handler for edit medical history
+        document.getElementById('editMedicalHistoryForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Here you would handle the form submission
+            alert('Medical history updated successfully!');
+            closeEditMedicalHistoryModal();
+        });
+
+        // Print Medical History Functions
+        function printMedicalHistory() {
+            // Update the print form with current data
+            const form = document.getElementById('editMedicalHistoryForm');
+            const printForm = document.getElementById('printMedicalHistoryForm');
+            
+            // Update patient information
+            document.getElementById('printPatientName').textContent = 'John Doe'; // Replace with actual patient name
+            document.getElementById('printPatientId').textContent = '#12345'; // Replace with actual patient ID
+            document.getElementById('printPatientDOB').textContent = 'January 15, 1985'; // Replace with actual DOB
+            document.getElementById('printPatientGender').textContent = 'Male'; // Replace with actual gender
+            document.getElementById('printPatientPhone').textContent = '+1 234 567 890'; // Replace with actual phone
+            document.getElementById('printPatientEmail').textContent = 'john.doe@email.com'; // Replace with actual email
+            
+            // Update medical conditions
+            document.getElementById('printHighBP').textContent = form.elements['highBP'].checked ? 'Yes' : 'No';
+            document.getElementById('printHeartAilment').textContent = form.elements['heartAilment'].checked ? 'Yes' : 'No';
+            document.getElementById('printDiabetes').textContent = form.elements['diabetes'].checked ? 'Yes' : 'No';
+            document.getElementById('printAsthma').textContent = form.elements['asthma'].checked ? 'Yes' : 'No';
+            
+            // Update other fields
+            document.getElementById('printAllergies').textContent = form.elements['allergies'].value || 'None';
+            document.getElementById('printMedications').textContent = form.elements['medications'].value || 'None';
+            document.getElementById('printNotes').textContent = form.elements['notes'].value || 'None';
+            
+            // Update print date
+            document.getElementById('printDate').textContent = new Date().toLocaleDateString();
+            
+            // Show the print form
+            printForm.classList.remove('hidden');
+            
+            // Print the form
+            window.print();
+            
+            // Hide the print form after printing
+            setTimeout(() => {
+                printForm.classList.add('hidden');
+            }, 100);
+        }
+    </script>
+</body>
+</html> 

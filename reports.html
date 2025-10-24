@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports - Dental Management System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @media (max-width: 768px) {
+            .mobile-menu {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease-in-out;
+            }
+            .mobile-menu.active {
+                transform: translateX(0);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <!-- Mobile Menu Toggle -->
+    <button id="mobileMenuToggle" class="md:hidden fixed top-4 left-4 z-50 p-2 bg-white rounded-lg shadow-lg">
+        <i class="fas fa-bars text-gray-600"></i>
+    </button>
+
+    <!-- Sidebar -->
+    <div class="flex h-screen">
+        <div id="sidebar" class="mobile-menu fixed md:static w-64 bg-white shadow-lg h-full z-40">
+            <div class="p-4">
+                <h1 class="text-2xl font-bold text-blue-600">DentalCare</h1>
+            </div>
+            <nav class="mt-4">
+                <a href="index.html" class="flex items-center px-4 py-3 text-gray-700 hover:bg-gray-100">
+                    <i class="fas fa-home w-6"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="appointments.html" class="flex items-center px-4 py-3 text-gray-700 hover:bg-gray-100">
+                    <i class="fas fa-calendar w-6"></i>
+                    <span>Appointments</span>
+                </a>
+                <a href="patients.html" class="flex items-center px-4 py-3 text-gray-700 hover:bg-gray-100">
+                    <i class="fas fa-user w-6"></i>
+                    <span>Patients</span>
+                </a>
+                <a href="treatments.html" class="flex items-center px-4 py-3 text-gray-700 hover:bg-gray-100">
+                    <i class="fas fa-tooth w-6"></i>
+                    <span>Treatments</span>
+                </a>
+                <a href="billing.html" class="flex items-center px-4 py-3 text-gray-700 hover:bg-gray-100">
+                    <i class="fas fa-file-invoice-dollar w-6"></i>
+                    <span>Billing</span>
+                </a>
+                <a href="reports.html" class="flex items-center px-4 py-3 text-gray-700 bg-gray-100">
+                    <i class="fas fa-chart-bar w-6"></i>
+                    <span>Reports</span>
+                </a>
+                <a href="settings.html" class="flex items-center px-4 py-3 text-gray-700 hover:bg-gray-100">
+                    <i class="fas fa-cog w-6"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+        </div>
+
+        <!-- Main Content -->
+        <div class="flex-1 overflow-auto md:ml-0">
+            <!-- Top Navigation -->
+            <header class="bg-white shadow-sm">
+                <div class="flex items-center justify-between px-4 md:px-6 py-4">
+                    <div class="flex items-center flex-1">
+                        <input type="text" placeholder="Search reports..." class="w-full md:w-auto px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div class="flex items-center space-x-4 ml-4">
+                        <div class="relative">
+                            <button onclick="toggleNotifications()" class="p-2 text-gray-600 hover:bg-gray-100 rounded-full relative">
+                                <i class="fas fa-bell"></i>
+                                <span class="absolute top-0 right-0 w-2 h-2 bg-red-500 rounded-full"></span>
+                            </button>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <img src="https://via.placeholder.com/40" alt="Profile" class="w-10 h-10 rounded-full">
+                            <span class="text-gray-700">Dr. Smith</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Reports Content -->
+            <main class="p-4 md:p-6">
+                <!-- Header -->
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+                    <h1 class="text-2xl font-semibold">Reports</h1>
+                    <div class="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
+                        <button onclick="exportReport('pdf')" class="w-full sm:w-auto bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700">
+                            <i class="fas fa-file-pdf mr-2"></i>Export PDF
+                        </button>
+                        <button onclick="exportReport('excel')" class="w-full sm:w-auto bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700">
+                            <i class="fas fa-file-excel mr-2"></i>Export Excel
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Report Type Selection -->
+                <div class="bg-white rounded-lg shadow mb-6">
+                    <div class="p-4 md:p-6">
+                        <!-- Date Selection -->
+                        <div class="flex flex-col space-y-4 mb-6">
+                            <h2 class="text-lg font-semibold text-gray-700">Generate Report</h2>
+                            <div class="flex flex-col sm:flex-row flex-wrap gap-4">
+                                <div class="flex-1 min-w-[200px]">
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Start Date</label>
+                                    <input type="date" id="startDate" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                </div>
+                                <div class="flex-1 min-w-[200px]">
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">End Date</label>
+                                    <input type="date" id="endDate" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                </div>
+                                <div class="flex items-end">
+                                    <button onclick="generateReport()" class="w-full sm:w-auto px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+                                        <i class="fas fa-chart-line mr-2"></i>Generate Report
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Report Content -->
+                        <div id="reportContent">
+                            <!-- Summary Cards -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 mb-6">
+                                <div class="bg-white rounded-lg shadow p-6">
+                                    <div class="flex items-center">
+                                        <div class="p-3 bg-blue-100 rounded-full">
+                                            <i class="fas fa-dollar-sign text-blue-600"></i>
+                                        </div>
+                                        <div class="ml-4">
+                                            <h3 class="text-gray-500 text-sm">Total Revenue</h3>
+                                            <p class="text-2xl font-semibold">$24,500</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="bg-white rounded-lg shadow p-6">
+                                    <div class="flex items-center">
+                                        <div class="p-3 bg-green-100 rounded-full">
+                                            <i class="fas fa-users text-green-600"></i>
+                                        </div>
+                                        <div class="ml-4">
+                                            <h3 class="text-gray-500 text-sm">Total Patients</h3>
+                                            <p class="text-2xl font-semibold">156</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="bg-white rounded-lg shadow p-6">
+                                    <div class="flex items-center">
+                                        <div class="p-3 bg-yellow-100 rounded-full">
+                                            <i class="fas fa-tooth text-yellow-600"></i>
+                                        </div>
+                                        <div class="ml-4">
+                                            <h3 class="text-gray-500 text-sm">Total Treatments</h3>
+                                            <p class="text-2xl font-semibold">89</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="bg-white rounded-lg shadow p-6">
+                                    <div class="flex items-center">
+                                        <div class="p-3 bg-purple-100 rounded-full">
+                                            <i class="fas fa-calendar-check text-purple-600"></i>
+                                        </div>
+                                        <div class="ml-4">
+                                            <h3 class="text-gray-500 text-sm">Appointments</h3>
+                                            <p class="text-2xl font-semibold">45</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Charts -->
+                            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-6 mb-6">
+                                <!-- Revenue Chart -->
+                                <div class="bg-white rounded-lg shadow p-6">
+                                    <h3 class="text-lg font-semibold mb-4">Revenue Overview</h3>
+                                    <canvas id="revenueChart"></canvas>
+                                </div>
+                                <!-- Treatments Chart -->
+                                <div class="bg-white rounded-lg shadow p-6">
+                                    <h3 class="text-lg font-semibold mb-4">Treatments Distribution</h3>
+                                    <canvas id="treatmentsChart"></canvas>
+                                </div>
+                            </div>
+
+                            <!-- Detailed Table -->
+                            <div class="bg-white rounded-lg shadow">
+                                <div class="p-4 md:p-6">
+                                    <h3 class="text-lg font-semibold mb-4">Payment Report</h3>
+                                    <div class="overflow-x-auto -mx-4 md:mx-0">
+                                        <div class="min-w-full inline-block align-middle">
+                                            <div class="overflow-hidden">
+                                                <table class="min-w-full divide-y divide-gray-200">
+                                                    <thead class="bg-gray-50">
+                                                        <tr>
+                                                            <th class="px-4 md:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
+                                                            <th class="px-4 md:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Patient Name</th>
+                                                            <th class="px-4 md:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Invoice #</th>
+                                                            <th class="px-4 md:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Treatment</th>
+                                                            <th class="px-4 md:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Amount</th>
+                                                            <th class="px-4 md:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Payment Method</th>
+                                                            <th class="px-4 md:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody class="bg-white divide-y divide-gray-200" id="paymentReportTable">
+                                                        <!-- Table content will be dynamically populated -->
+                                                    </tbody>
+                                                    <tfoot class="border-t">
+                                                        <tr>
+                                                            <td colspan="4" class="py-4 text-right font-semibold">Total Payments:</td>
+                                                            <td colspan="3" class="py-4 font-semibold text-green-600" id="totalPayments">$0.00</td>
+                                                        </tr>
+                                                    </tfoot>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+        const sidebar = document.getElementById('sidebar');
+        const mainContent = document.querySelector('.flex-1');
+
+        mobileMenuToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (window.innerWidth < 768 && 
+                !sidebar.contains(e.target) && 
+                !mobileMenuToggle.contains(e.target)) {
+                sidebar.classList.remove('active');
+            }
+        });
+
+        // Initialize charts
+        function initializeCharts() {
+            // Revenue Chart
+            const revenueCtx = document.getElementById('revenueChart').getContext('2d');
+            new Chart(revenueCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                    datasets: [{
+                        label: 'Revenue',
+                        data: [12000, 19000, 15000, 25000, 22000, 30000],
+                        borderColor: 'rgb(59, 130, 246)',
+                        tension: 0.1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        }
+                    }
+                }
+            });
+
+            // Treatments Chart
+            const treatmentsCtx = document.getElementById('treatmentsChart').getContext('2d');
+            new Chart(treatmentsCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Cleaning', 'Root Canal', 'Whitening', 'Filling'],
+                    datasets: [{
+                        data: [30, 20, 25, 25],
+                        backgroundColor: [
+                            'rgb(59, 130, 246)',
+                            'rgb(16, 185, 129)',
+                            'rgb(245, 158, 11)',
+                            'rgb(139, 92, 246)'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        }
+                    }
+                }
+            });
+        }
+
+        // Generate report
+        function generateReport() {
+            const startDate = document.getElementById('startDate').value;
+            const endDate = document.getElementById('endDate').value;
+            
+            if (!startDate || !endDate) {
+                alert('Please select both start and end dates');
+                return;
+            }
+
+            // Validate date range
+            if (new Date(startDate) > new Date(endDate)) {
+                alert('Start date cannot be after end date');
+                return;
+            }
+
+            // Show loading state
+            const generateButton = document.querySelector('button[onclick="generateReport()"]');
+            const originalText = generateButton.innerHTML;
+            generateButton.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Generating...';
+            generateButton.disabled = true;
+
+            // Simulate API call with timeout
+            setTimeout(() => {
+                // Update the report data
+                updateReportData(startDate, endDate);
+                
+                // Reset button state
+                generateButton.innerHTML = originalText;
+                generateButton.disabled = false;
+            }, 1500);
+        }
+
+        // Update report data
+        function updateReportData(startDate, endDate) {
+            // Sample payment data - In a real application, this would come from your backend
+            const paymentData = [
+                {
+                    date: '2024-03-15',
+                    patientName: 'John Doe',
+                    invoiceNumber: 'INV-2024-001',
+                    treatment: 'Dental Cleaning',
+                    amount: 100.00,
+                    paymentMethod: 'Credit Card',
+                    status: 'Paid'
+                },
+                {
+                    date: '2024-03-14',
+                    patientName: 'Sarah Johnson',
+                    invoiceNumber: 'INV-2024-002',
+                    treatment: 'Root Canal',
+                    amount: 800.00,
+                    paymentMethod: 'Cash',
+                    status: 'Paid'
+                },
+                {
+                    date: '2024-03-13',
+                    patientName: 'Michael Brown',
+                    invoiceNumber: 'INV-2024-003',
+                    treatment: 'Teeth Whitening',
+                    amount: 300.00,
+                    paymentMethod: 'Debit Card',
+                    status: 'Paid'
+                },
+                {
+                    date: '2024-03-12',
+                    patientName: 'Emily Davis',
+                    invoiceNumber: 'INV-2024-004',
+                    treatment: 'Dental Filling',
+                    amount: 150.00,
+                    paymentMethod: 'Insurance',
+                    status: 'Paid'
+                }
+            ];
+
+            // Filter payments based on date range
+            const filteredPayments = paymentData.filter(payment => {
+                const paymentDate = new Date(payment.date);
+                return paymentDate >= new Date(startDate) && paymentDate <= new Date(endDate);
+            });
+
+            // Calculate total payments
+            const totalAmount = filteredPayments.reduce((sum, payment) => sum + payment.amount, 0);
+
+            // Update the payment table
+            const tableBody = document.getElementById('paymentReportTable');
+            tableBody.innerHTML = '';
+
+            filteredPayments.forEach(payment => {
+                const row = document.createElement('tr');
+                row.className = 'border-b';
+                row.innerHTML = `
+                    <td class="py-4">${new Date(payment.date).toLocaleDateString()}</td>
+                    <td class="py-4">${payment.patientName}</td>
+                    <td class="py-4">${payment.invoiceNumber}</td>
+                    <td class="py-4">${payment.treatment}</td>
+                    <td class="py-4">$${payment.amount.toFixed(2)}</td>
+                    <td class="py-4">${payment.paymentMethod}</td>
+                    <td class="py-4">
+                        <span class="px-3 py-1 bg-green-100 text-green-600 rounded-full text-sm">${payment.status}</span>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+
+            // Update total payments
+            document.getElementById('totalPayments').textContent = `$${totalAmount.toFixed(2)}`;
+
+            // Update summary cards
+            document.querySelector('.text-2xl.font-semibold:nth-child(2)').textContent = `$${totalAmount.toFixed(2)}`;
+            document.querySelectorAll('.text-2xl.font-semibold')[1].textContent = filteredPayments.length;
+            document.querySelectorAll('.text-2xl.font-semibold')[2].textContent = filteredPayments.length;
+            document.querySelectorAll('.text-2xl.font-semibold')[3].textContent = filteredPayments.length;
+
+            // Update charts with new data
+            initializeCharts();
+
+            // Show success message
+            alert('Payment report generated successfully!');
+        }
+
+        // Export report
+        function exportReport(format) {
+            const startDate = document.getElementById('startDate').value;
+            const endDate = document.getElementById('endDate').value;
+            
+            if (!startDate || !endDate) {
+                alert('Please generate a report first by selecting date range');
+                return;
+            }
+
+            // Here you would typically generate and download the report in the selected format
+            console.log('Exporting payment report as', format, 'from', startDate, 'to', endDate);
+            alert(`Payment report will be exported as ${format.toUpperCase()}`);
+        }
+
+        // Initialize charts when the page loads
+        document.addEventListener('DOMContentLoaded', initializeCharts);
+    </script>
+</body>
+</html> 

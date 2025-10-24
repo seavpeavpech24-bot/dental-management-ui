@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointments - Dental Management System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @media (max-width: 768px) {
+            .mobile-menu {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease-in-out;
+            }
+            .mobile-menu.active {
+                transform: translateX(0);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <!-- Mobile Menu Toggle -->
+    <button id="mobileMenuToggle" class="md:hidden fixed top-4 left-4 z-50 p-2 bg-white rounded-lg shadow-lg">
+        <i class="fas fa-bars text-gray-600"></i>
+    </button>
+
+    <!-- Sidebar -->
+    <div class="flex h-screen">
+        <div id="sidebar" class="mobile-menu fixed md:static w-64 bg-white shadow-lg h-full z-40">
+            <div class="p-4">
+                <h1 class="text-2xl font-bold text-blue-600">DentalCare</h1>
+            </div>
+            <nav class="mt-4">
+                <a href="index.html" class="flex items-center px-4 py-3 text-gray-700 hover:bg-gray-100">
+                    <i class="fas fa-home w-6"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="appointments.html" class="flex items-center px-4 py-3 text-gray-700 bg-gray-100">
+                    <i class="fas fa-calendar w-6"></i>
+                    <span>Appointments</span>
+                </a>
+                <a href="patients.html" class="flex items-center px-4 py-3 text-gray-700 hover:bg-gray-100">
+                    <i class="fas fa-user w-6"></i>
+                    <span>Patients</span>
+                </a>
+                <a href="treatments.html" class="flex items-center px-4 py-3 text-gray-700 hover:bg-gray-100">
+                    <i class="fas fa-tooth w-6"></i>
+                    <span>Treatments</span>
+                </a>
+                <a href="billing.html" class="flex items-center px-4 py-3 text-gray-700 hover:bg-gray-100">
+                    <i class="fas fa-file-invoice-dollar w-6"></i>
+                    <span>Billing</span>
+                </a>
+                <a href="reports.html" class="flex items-center px-4 py-3 text-gray-700 hover:bg-gray-100">
+                    <i class="fas fa-chart-bar w-6"></i>
+                    <span>Reports</span>
+                </a>
+                <a href="settings.html" class="flex items-center px-4 py-3 text-gray-700 hover:bg-gray-100">
+                    <i class="fas fa-cog w-6"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+        </div>
+
+        <!-- Main Content -->
+        <div class="flex-1 overflow-auto md:ml-0">
+            <!-- Top Navigation -->
+            <header class="bg-white shadow-sm">
+                <div class="flex items-center justify-between px-4 md:px-6 py-4">
+                    <div class="flex items-center flex-1">
+                        <input type="text" placeholder="Search appointments..." class="w-full md:w-auto px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div class="flex items-center space-x-4 ml-4">
+                        <div class="relative">
+                            <button onclick="toggleNotifications()" class="p-2 text-gray-600 hover:bg-gray-100 rounded-full relative">
+                                <i class="fas fa-bell"></i>
+                                <span class="absolute top-0 right-0 w-2 h-2 bg-red-500 rounded-full"></span>
+                            </button>
+                            <!-- Notification Dropdown -->
+                            <div id="notificationDropdown" class="hidden absolute right-0 mt-2 w-80 bg-white rounded-lg shadow-lg z-50">
+                                <div class="p-4 border-b">
+                                    <div class="flex justify-between items-center">
+                                        <h3 class="text-lg font-semibold">Notifications</h3>
+                                        <button onclick="markAllAsRead()" class="text-sm text-blue-600 hover:text-blue-800">Mark all as read</button>
+                                    </div>
+                                </div>
+                                <div class="max-h-96 overflow-y-auto">
+                                    <div class="p-4 border-b hover:bg-gray-50 cursor-pointer">
+                                        <div class="flex items-start space-x-3">
+                                            <div class="flex-shrink-0">
+                                                <i class="fas fa-calendar-check text-blue-500"></i>
+                                            </div>
+                                            <div class="flex-1">
+                                                <p class="text-sm font-medium text-gray-900">New Appointment</p>
+                                                <p class="text-sm text-gray-500">John Doe scheduled a dental cleaning for tomorrow at 9:00 AM</p>
+                                                <p class="text-xs text-gray-400 mt-1">2 minutes ago</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="p-4 border-b hover:bg-gray-50 cursor-pointer">
+                                        <div class="flex items-start space-x-3">
+                                            <div class="flex-shrink-0">
+                                                <i class="fas fa-money-bill-wave text-green-500"></i>
+                                            </div>
+                                            <div class="flex-1">
+                                                <p class="text-sm font-medium text-gray-900">Payment Received</p>
+                                                <p class="text-sm text-gray-500">Payment of $150 received from Sarah Johnson</p>
+                                                <p class="text-xs text-gray-400 mt-1">1 hour ago</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="p-4 border-b hover:bg-gray-50 cursor-pointer">
+                                        <div class="flex items-start space-x-3">
+                                            <div class="flex-shrink-0">
+                                                <i class="fas fa-clock text-yellow-500"></i>
+                                            </div>
+                                            <div class="flex-1">
+                                                <p class="text-sm font-medium text-gray-900">Appointment Reminder</p>
+                                                <p class="text-sm text-gray-500">Reminder: You have an appointment with Mike Wilson in 30 minutes</p>
+                                                <p class="text-xs text-gray-400 mt-1">2 hours ago</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="p-4 border-t">
+                                    <a href="notifications.html" class="block text-center text-sm text-blue-600 hover:text-blue-800">
+                                        View all notifications
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <img src="https://via.placeholder.com/40" alt="Profile" class="w-10 h-10 rounded-full">
+                            <span class="text-gray-700">Dr. Smith</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Appointments Content -->
+            <main class="p-4 md:p-6">
+                <!-- Header -->
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+                    <h1 class="text-2xl font-semibold">Appointments</h1>
+                    <button onclick="openNewAppointmentModal()" class="w-full sm:w-auto bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
+                        <i class="fas fa-plus mr-2"></i>New Appointment
+                    </button>
+                </div>
+
+                <!-- Calendar View -->
+                <div class="bg-white rounded-lg shadow mb-6">
+                    <div class="p-4 md:p-6">
+                        <div class="flex flex-col sm:flex-row justify-between items-center gap-4 mb-4">
+                            <div class="flex items-center space-x-4">
+                                <button onclick="changeDate('prev')" class="p-2 hover:bg-gray-100 rounded-full">
+                                    <i class="fas fa-chevron-left"></i>
+                                </button>
+                                <h2 id="currentDate" class="text-xl font-semibold">March 2024</h2>
+                                <button onclick="changeDate('next')" class="p-2 hover:bg-gray-100 rounded-full">
+                                    <i class="fas fa-chevron-right"></i>
+                                </button>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button onclick="changeView('day')" class="view-btn px-3 md:px-4 py-2 bg-blue-100 text-blue-600 rounded-lg text-sm md:text-base" data-view="day">Day</button>
+                                <button onclick="changeView('week')" class="view-btn px-3 md:px-4 py-2 bg-blue-600 text-white rounded-lg text-sm md:text-base" data-view="week">Week</button>
+                                <button onclick="changeView('month')" class="view-btn px-3 md:px-4 py-2 bg-blue-100 text-blue-600 rounded-lg text-sm md:text-base" data-view="month">Month</button>
+                            </div>
+                        </div>
+
+                        <!-- Calendar Grid -->
+                        <div class="grid grid-cols-7 gap-2 md:gap-4 text-sm md:text-base" id="calendarGrid">
+                            <!-- Calendar Headers -->
+                            <div class="text-center font-semibold text-gray-600">Sun</div>
+                            <div class="text-center font-semibold text-gray-600">Mon</div>
+                            <div class="text-center font-semibold text-gray-600">Tue</div>
+                            <div class="text-center font-semibold text-gray-600">Wed</div>
+                            <div class="text-center font-semibold text-gray-600">Thu</div>
+                            <div class="text-center font-semibold text-gray-600">Fri</div>
+                            <div class="text-center font-semibold text-gray-600">Sat</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Today's Schedule -->
+                <div class="bg-white rounded-lg shadow mb-6">
+                    <div class="p-4 md:p-6">
+                        <h2 class="text-xl font-semibold mb-4">Today's Schedule</h2>
+                        <div class="space-y-4">
+                            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 bg-gray-50 rounded-lg gap-4">
+                                <div class="flex items-center space-x-4 w-full sm:w-auto">
+                                    <div class="w-16 text-center">
+                                        <p class="font-medium">9:00 AM</p>
+                                        <p class="text-sm text-gray-500">1 hour</p>
+                                    </div>
+                                    <div class="h-12 w-1 bg-blue-600 rounded-full"></div>
+                                    <div>
+                                        <p class="font-medium">John Doe</p>
+                                        <p class="text-sm text-gray-500">Dental Cleaning</p>
+                                    </div>
+                                </div>
+                                <div class="flex space-x-2 w-full sm:w-auto justify-end">
+                                    <button onclick="openEditAppointmentModal(1)" class="p-2 text-blue-600 hover:bg-blue-50 rounded-lg">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button onclick="openDeleteAppointmentModal(1)" class="p-2 text-red-600 hover:bg-red-50 rounded-lg">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 bg-gray-50 rounded-lg gap-4">
+                                <div class="flex items-center space-x-4 w-full sm:w-auto">
+                                    <div class="w-16 text-center">
+                                        <p class="font-medium">2:00 PM</p>
+                                        <p class="text-sm text-gray-500">1.5 hours</p>
+                                    </div>
+                                    <div class="h-12 w-1 bg-green-600 rounded-full"></div>
+                                    <div>
+                                        <p class="font-medium">Sarah Johnson</p>
+                                        <p class="text-sm text-gray-500">Dental Checkup</p>
+                                    </div>
+                                </div>
+                                <div class="flex space-x-2 w-full sm:w-auto justify-end">
+                                    <button onclick="openEditAppointmentModal(2)" class="p-2 text-blue-600 hover:bg-blue-50 rounded-lg">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button onclick="openDeleteAppointmentModal(2)" class="p-2 text-red-600 hover:bg-red-50 rounded-lg">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- All Appointments Table -->
+                <div class="bg-white rounded-lg shadow">
+                    <div class="p-4 md:p-6">
+                        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-4">
+                            <h2 class="text-xl font-semibold">All Appointments</h2>
+                            <div class="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-2 w-full sm:w-auto">
+                                <select class="w-full sm:w-auto px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    <option value="all">All Status</option>
+                                    <option value="upcoming">Upcoming</option>
+                                    <option value="completed">Completed</option>
+                                    <option value="cancelled">Cancelled</option>
+                                </select>
+                                <input type="text" placeholder="Search appointments..." class="w-full sm:w-auto px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                        </div>
+                        <div class="overflow-x-auto -mx-4 md:mx-0">
+                            <div class="min-w-full inline-block align-middle">
+                                <div class="overflow-hidden">
+                                    <table class="min-w-full divide-y divide-gray-200">
+                                        <thead class="bg-gray-50">
+                                            <tr>
+                                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date & Time</th>
+                                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Patient</th>
+                                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Treatment</th>
+                                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Doctor</th>
+                                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Duration</th>
+                                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="bg-white divide-y divide-gray-200">
+                                            <tr>
+                                                <td class="px-6 py-4 whitespace-nowrap">
+                                                    <div class="text-sm text-gray-900">Mar 1, 2024</div>
+                                                    <div class="text-sm text-gray-500">9:00 AM</div>
+                                                </td>
+                                                <td class="px-6 py-4 whitespace-nowrap">
+                                                    <div class="text-sm text-gray-900">John Doe</div>
+                                                    <div class="text-sm text-gray-500">+1 234-567-8900</div>
+                                                </td>
+                                                <td class="px-6 py-4 whitespace-nowrap">
+                                                    <div class="text-sm text-gray-900">Dental Cleaning</div>
+                                                </td>
+                                                <td class="px-6 py-4 whitespace-nowrap">
+                                                    <div class="text-sm text-gray-900">Dr. Smith</div>
+                                                </td>
+                                                <td class="px-6 py-4 whitespace-nowrap">
+                                                    <div class="text-sm text-gray-900">1 hour</div>
+                                                </td>
+                                                <td class="px-6 py-4 whitespace-nowrap">
+                                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">
+                                                        Confirmed
+                                                    </span>
+                                                </td>
+                                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                                    <button onclick="openEditAppointmentModal(1)" class="text-blue-600 hover:text-blue-900 mr-3">Edit</button>
+                                                    <button onclick="openDeleteAppointmentModal(1)" class="text-red-600 hover:text-red-900">Delete</button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="px-6 py-4 whitespace-nowrap">
+                                                    <div class="text-sm text-gray-900">Mar 1, 2024</div>
+                                                    <div class="text-sm text-gray-500">2:00 PM</div>
+                                                </td>
+                                                <td class="px-6 py-4 whitespace-nowrap">
+                                                    <div class="text-sm text-gray-900">Sarah Johnson</div>
+                                                    <div class="text-sm text-gray-500">+1 234-567-8901</div>
+                                                </td>
+                                                <td class="px-6 py-4 whitespace-nowrap">
+                                                    <div class="text-sm text-gray-900">Dental Checkup</div>
+                                                </td>
+                                                <td class="px-6 py-4 whitespace-nowrap">
+                                                    <div class="text-sm text-gray-900">Dr. Johnson</div>
+                                                </td>
+                                                <td class="px-6 py-4 whitespace-nowrap">
+                                                    <div class="text-sm text-gray-900">1.5 hours</div>
+                                                </td>
+                                                <td class="px-6 py-4 whitespace-nowrap">
+                                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">
+                                                        Pending
+                                                    </span>
+                                                </td>
+                                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                                    <button onclick="openEditAppointmentModal(2)" class="text-blue-600 hover:text-blue-900 mr-3">Edit</button>
+                                                    <button onclick="openDeleteAppointmentModal(2)" class="text-red-600 hover:text-red-900">Delete</button>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Pagination -->
+                        <div class="px-4 py-3 border-t">
+                            <div class="flex items-center justify-between">
+                                <div class="text-sm text-gray-500">
+                                    Showing 1 to 2 of 20 appointments
+                                </div>
+                                <div class="flex space-x-2">
+                                    <button class="px-3 py-1 border rounded-lg hover:bg-gray-50">Previous</button>
+                                    <button class="px-3 py-1 border rounded-lg hover:bg-gray-50">Next</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- New Appointment Modal -->
+    <div id="newAppointmentModal" class="hidden fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full">
+        <div class="relative top-20 mx-auto p-5 border w-[600px] shadow-lg rounded-md bg-white">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-medium text-gray-900">New Appointment</h3>
+                <button onclick="closeNewAppointmentModal()" class="text-gray-400 hover:text-gray-500">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="newAppointmentForm" class="space-y-4">
+                <!-- Patient Selection -->
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Patient</label>
+                    <div class="relative">
+                        <input type="text" id="patientSearch" placeholder="Search patient..." class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <div id="patientDropdown" class="hidden absolute z-10 w-full mt-1 bg-white border rounded-lg shadow-lg max-h-60 overflow-y-auto">
+                            <!-- Patient list will be populated here -->
+                        </div>
+                        <input type="hidden" id="selectedPatientId" name="patient_id">
+                    </div>
+                </div>
+
+                <!-- Date and Time -->
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Date</label>
+                        <input type="date" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Time</label>
+                        <input type="time" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                </div>
+
+                <!-- Treatment -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Treatment</label>
+                    <select class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="">Select Treatment</option>
+                        <option value="1">Dental Cleaning</option>
+                        <option value="2">Root Canal</option>
+                        <option value="3">Tooth Extraction</option>
+                        <option value="4">Dental Checkup</option>
+                    </select>
+                </div>
+
+                <!-- Duration -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Duration</label>
+                    <select class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="30">30 minutes</option>
+                        <option value="60">1 hour</option>
+                        <option value="90">1.5 hours</option>
+                        <option value="120">2 hours</option>
+                    </select>
+                </div>
+
+                <!-- Doctor -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Doctor</label>
+                    <select class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="1">Dr. Smith</option>
+                        <option value="2">Dr. Johnson</option>
+                        <option value="3">Dr. Williams</option>
+                    </select>
+                </div>
+
+                <!-- Notes -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Notes</label>
+                    <textarea class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" rows="3" placeholder="Add any additional notes..."></textarea>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="flex justify-end space-x-3 pt-4 border-t">
+                    <button type="button" onclick="closeNewAppointmentModal()" class="px-4 py-2 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300">
+                        Cancel
+                    </button>
+                    <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+                        Create Appointment
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Appointment Modal -->
+    <div id="editAppointmentModal" class="hidden fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full">
+        <div class="relative top-20 mx-auto p-5 border w-[600px] shadow-lg rounded-md bg-white">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-medium text-gray-900">Edit Appointment</h3>
+                <button onclick="closeEditAppointmentModal()" class="text-gray-400 hover:text-gray-500">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="editAppointmentForm" class="space-y-4">
+                <input type="hidden" id="editAppointmentId">
+                <!-- Same form fields as new appointment -->
+                <!-- Patient Selection -->
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Patient</label>
+                    <div class="relative">
+                        <input type="text" id="patientSearch" placeholder="Search patient..." class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <div id="patientDropdown" class="hidden absolute z-10 w-full mt-1 bg-white border rounded-lg shadow-lg max-h-60 overflow-y-auto">
+                            <!-- Patient list will be populated here -->
+                        </div>
+                        <input type="hidden" id="selectedPatientId" name="patient_id">
+                    </div>
+                </div>
+
+                <!-- Date and Time -->
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Date</label>
+                        <input type="date" id="editDate" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Time</label>
+                        <input type="time" id="editTime" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                </div>
+
+                <!-- Treatment -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Treatment</label>
+                    <select id="editTreatment" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="">Select Treatment</option>
+                        <option value="1">Dental Cleaning</option>
+                        <option value="2">Root Canal</option>
+                        <option value="3">Tooth Extraction</option>
+                        <option value="4">Dental Checkup</option>
+                    </select>
+                </div>
+
+                <!-- Duration -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Duration</label>
+                    <select id="editDuration" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="30">30 minutes</option>
+                        <option value="60">1 hour</option>
+                        <option value="90">1.5 hours</option>
+                        <option value="120">2 hours</option>
+                    </select>
+                </div>
+
+                <!-- Doctor -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Doctor</label>
+                    <select id="editDoctor" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="1">Dr. Smith</option>
+                        <option value="2">Dr. Johnson</option>
+                        <option value="3">Dr. Williams</option>
+                    </select>
+                </div>
+
+                <!-- Notes -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Notes</label>
+                    <textarea id="editNotes" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" rows="3" placeholder="Add any additional notes..."></textarea>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="flex justify-end space-x-3 pt-4 border-t">
+                    <button type="button" onclick="closeEditAppointmentModal()" class="px-4 py-2 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300">
+                        Cancel
+                    </button>
+                    <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+                        Save Changes
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Delete Appointment Modal -->
+    <div id="deleteAppointmentModal" class="hidden fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full">
+        <div class="relative top-20 mx-auto p-5 border w-[400px] shadow-lg rounded-md bg-white">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-medium text-gray-900">Delete Appointment</h3>
+                <button onclick="closeDeleteAppointmentModal()" class="text-gray-400 hover:text-gray-500">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="text-center py-4">
+                <i class="fas fa-exclamation-triangle text-yellow-500 text-4xl mb-4"></i>
+                <p class="text-gray-600 mb-4">Are you sure you want to delete this appointment?</p>
+                <p class="text-sm text-gray-500 mb-6">This action cannot be undone.</p>
+                <div class="flex justify-end space-x-3">
+                    <button onclick="closeDeleteAppointmentModal()" class="px-4 py-2 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300">
+                        Cancel
+                    </button>
+                    <button onclick="confirmDeleteAppointment()" class="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700">
+                        Delete
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample appointments data (in a real app, this would come from your backend)
+        const appointments = [
+            {
+                id: 1,
+                date: '2024-03-01',
+                time: '09:00',
+                patient: 'John Doe',
+                phone: '+1 234-567-8900',
+                treatment: 'Dental Cleaning',
+                doctor: 'Dr. Smith',
+                duration: 60,
+                status: 'Confirmed'
+            },
+            {
+                id: 2,
+                date: '2024-03-01',
+                time: '14:00',
+                patient: 'Sarah Johnson',
+                phone: '+1 234-567-8901',
+                treatment: 'Dental Checkup',
+                doctor: 'Dr. Johnson',
+                duration: 90,
+                status: 'Pending'
+            }
+        ];
+
+        // Sample patient data - In a real application, this would come from your backend
+        const patients = [
+            { id: 1, name: 'John Doe', email: 'john.doe@email.com', phone: '+1 234 567 890' },
+            { id: 2, name: 'Sarah Johnson', email: 'sarah.j@email.com', phone: '+1 234 567 891' },
+            { id: 3, name: 'Mike Wilson', email: 'mike.w@email.com', phone: '+1 234 567 892' },
+            { id: 4, name: 'Emily Brown', email: 'emily.b@email.com', phone: '+1 234 567 893' },
+            { id: 5, name: 'David Lee', email: 'david.l@email.com', phone: '+1 234 567 894' }
+        ];
+
+        const patientSearch = document.getElementById('patientSearch');
+        const patientDropdown = document.getElementById('patientDropdown');
+        const selectedPatientId = document.getElementById('selectedPatientId');
+
+        // Function to filter patients based on search input
+        function filterPatients(searchTerm) {
+            return patients.filter(patient => 
+                patient.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                patient.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                patient.phone.includes(searchTerm)
+            );
+        }
+
+        // Function to create dropdown items
+        function createDropdownItems(filteredPatients) {
+            patientDropdown.innerHTML = '';
+            if (filteredPatients.length === 0) {
+                const noResults = document.createElement('div');
+                noResults.className = 'p-2 text-gray-500 text-sm';
+                noResults.textContent = 'No patients found';
+                patientDropdown.appendChild(noResults);
+                return;
+            }
+
+            filteredPatients.forEach(patient => {
+                const item = document.createElement('div');
+                item.className = 'p-2 hover:bg-gray-100 cursor-pointer';
+                item.innerHTML = `
+                    <div class="font-medium">${patient.name}</div>
+                    <div class="text-sm text-gray-500">${patient.email} • ${patient.phone}</div>
+                `;
+                item.addEventListener('click', () => {
+                    patientSearch.value = patient.name;
+                    selectedPatientId.value = patient.id;
+                    patientDropdown.classList.add('hidden');
+                });
+                patientDropdown.appendChild(item);
+            });
+        }
+
+        // Event listener for search input
+        patientSearch.addEventListener('input', (e) => {
+            const searchTerm = e.target.value;
+            if (searchTerm.length > 0) {
+                const filteredPatients = filterPatients(searchTerm);
+                createDropdownItems(filteredPatients);
+                patientDropdown.classList.remove('hidden');
+            } else {
+                patientDropdown.classList.add('hidden');
+            }
+        });
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!patientSearch.contains(e.target) && !patientDropdown.contains(e.target)) {
+                patientDropdown.classList.add('hidden');
+            }
+        });
+
+        // Show all patients when focusing on the input
+        patientSearch.addEventListener('focus', () => {
+            if (patientSearch.value.length === 0) {
+                createDropdownItems(patients);
+                patientDropdown.classList.remove('hidden');
+            }
+        });
+
+        // Modal Functions
+        function openNewAppointmentModal() {
+            document.getElementById('newAppointmentModal').classList.remove('hidden');
+        }
+
+        function closeNewAppointmentModal() {
+            document.getElementById('newAppointmentModal').classList.add('hidden');
+        }
+
+        // Form Submission
+        document.getElementById('newAppointmentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Add your form submission logic here
+            closeNewAppointmentModal();
+        });
+
+        // Close modal when clicking outside
+        document.getElementById('newAppointmentModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeNewAppointmentModal();
+            }
+        });
+
+        // Calendar View Functions
+        let currentView = 'month';
+        let currentDate = new Date(2024, 2, 1); // March 1, 2024
+
+        function generateCalendarDays() {
+            const grid = document.getElementById('calendarGrid');
+            // Clear existing days (keep headers)
+            while (grid.children.length > 7) {
+                grid.removeChild(grid.lastChild);
+            }
+
+            const year = currentDate.getFullYear();
+            const month = currentDate.getMonth();
+
+            // Get first day of month and total days
+            const firstDay = new Date(year, month, 1);
+            const lastDay = new Date(year, month + 1, 0);
+            const totalDays = lastDay.getDate();
+            const startingDay = firstDay.getDay();
+
+            // Add previous month's days
+            const prevMonthLastDay = new Date(year, month, 0).getDate();
+            for (let i = startingDay - 1; i >= 0; i--) {
+                const day = prevMonthLastDay - i;
+                const dayElement = createDayElement(day, 'prev-month');
+                grid.appendChild(dayElement);
+            }
+
+            // Add current month's days
+            for (let day = 1; day <= totalDays; day++) {
+                const date = new Date(year, month, day);
+                const dayElement = createDayElement(day, 'current-month', date);
+                grid.appendChild(dayElement);
+            }
+
+            // Add next month's days
+            const remainingDays = 42 - (startingDay + totalDays); // 42 = 6 rows * 7 days
+            for (let day = 1; day <= remainingDays; day++) {
+                const dayElement = createDayElement(day, 'next-month');
+                grid.appendChild(dayElement);
+            }
+
+            // Update the month and year display
+            const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+            document.getElementById('currentDate').textContent = `${monthNames[month]} ${year}`;
+        }
+
+        function createDayElement(day, monthType, date = null) {
+            const div = document.createElement('div');
+            div.className = `h-32 p-2 border rounded-lg ${monthType === 'current-month' ? '' : 'bg-gray-50'}`;
+            
+            const daySpan = document.createElement('span');
+            daySpan.className = monthType === 'current-month' ? 'font-semibold' : 'text-gray-400';
+            daySpan.textContent = day;
+            div.appendChild(daySpan);
+
+            if (date && monthType === 'current-month') {
+                const appointmentsForDay = getAppointmentsForDate(date);
+                if (appointmentsForDay.length > 0) {
+                    const appointmentsDiv = document.createElement('div');
+                    appointmentsDiv.className = 'mt-2 space-y-1';
+                    
+                    appointmentsForDay.forEach(appointment => {
+                        const appointmentDiv = document.createElement('div');
+                        appointmentDiv.className = 'text-xs bg-blue-100 text-blue-600 p-1 rounded';
+                        appointmentDiv.textContent = `${appointment.time} - ${appointment.patient}`;
+                        appointmentsDiv.appendChild(appointmentDiv);
+                    });
+                    
+                    div.appendChild(appointmentsDiv);
+                }
+            }
+
+            return div;
+        }
+
+        function getAppointmentsForDate(date) {
+            const dateString = date.toISOString().split('T')[0];
+            return appointments.filter(app => app.date === dateString);
+        }
+
+        function changeView(view) {
+            currentView = view;
+            // Update button styles
+            document.querySelectorAll('.view-btn').forEach(btn => {
+                if (btn.dataset.view === view) {
+                    btn.classList.remove('bg-blue-100', 'text-blue-600');
+                    btn.classList.add('bg-blue-600', 'text-white');
+                } else {
+                    btn.classList.remove('bg-blue-600', 'text-white');
+                    btn.classList.add('bg-blue-100', 'text-blue-600');
+                }
+            });
+            updateCalendarView();
+        }
+
+        function changeDate(direction) {
+            if (direction === 'prev') {
+                if (currentView === 'day') {
+                    currentDate.setDate(currentDate.getDate() - 1);
+                } else if (currentView === 'week') {
+                    currentDate.setDate(currentDate.getDate() - 7);
+                } else {
+                    currentDate.setMonth(currentDate.getMonth() - 1);
+                }
+            } else {
+                if (currentView === 'day') {
+                    currentDate.setDate(currentDate.getDate() + 1);
+                } else if (currentView === 'week') {
+                    currentDate.setDate(currentDate.getDate() + 7);
+                } else {
+                    currentDate.setMonth(currentDate.getMonth() + 1);
+                }
+            }
+            updateCalendarView();
+        }
+
+        function updateCalendarView() {
+            const dateElement = document.getElementById('currentDate');
+            if (currentView === 'day') {
+                dateElement.textContent = currentDate.toLocaleDateString('en-US', { 
+                    weekday: 'long', 
+                    year: 'numeric', 
+                    month: 'long', 
+                    day: 'numeric' 
+                });
+                // Update day view
+                updateDayView();
+            } else if (currentView === 'week') {
+                const weekStart = new Date(currentDate);
+                weekStart.setDate(currentDate.getDate() - currentDate.getDay());
+                const weekEnd = new Date(weekStart);
+                weekEnd.setDate(weekStart.getDate() + 6);
+                dateElement.textContent = `${weekStart.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} - ${weekEnd.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}`;
+                // Update week view
+                updateWeekView();
+            } else {
+                dateElement.textContent = currentDate.toLocaleDateString('en-US', { 
+                    month: 'long', 
+                    year: 'numeric' 
+                });
+                // Update month view
+                generateCalendarDays();
+            }
+        }
+
+        function updateDayView() {
+            const scheduleDiv = document.querySelector('.space-y-4');
+            scheduleDiv.innerHTML = ''; // Clear existing appointments
+
+            const dateString = currentDate.toISOString().split('T')[0];
+            const dayAppointments = appointments.filter(app => app.date === dateString);
+
+            if (dayAppointments.length === 0) {
+                const noAppointments = document.createElement('div');
+                noAppointments.className = 'text-center text-gray-500 py-4';
+                noAppointments.textContent = 'No appointments scheduled for this day';
+                scheduleDiv.appendChild(noAppointments);
+                return;
+            }
+
+            dayAppointments.forEach(appointment => {
+                const appointmentDiv = createAppointmentElement(appointment);
+                scheduleDiv.appendChild(appointmentDiv);
+            });
+        }
+
+        function updateWeekView() {
+            const scheduleDiv = document.querySelector('.space-y-4');
+            scheduleDiv.innerHTML = ''; // Clear existing appointments
+
+            const weekStart = new Date(currentDate);
+            weekStart.setDate(currentDate.getDate() - currentDate.getDay());
+            const weekEnd = new Date(weekStart);
+            weekEnd.setDate(weekStart.getDate() + 6);
+
+            let hasAppointments = false;
+
+            for (let d = new Date(weekStart); d <= weekEnd; d.setDate(d.getDate() + 1)) {
+                const dateString = d.toISOString().split('T')[0];
+                const dayAppointments = appointments.filter(app => app.date === dateString);
+
+                if (dayAppointments.length > 0) {
+                    hasAppointments = true;
+                    const dayHeader = document.createElement('div');
+                    dayHeader.className = 'text-sm font-medium text-gray-500 mt-4 mb-2';
+                    dayHeader.textContent = d.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' });
+                    scheduleDiv.appendChild(dayHeader);
+
+                    dayAppointments.forEach(appointment => {
+                        const appointmentDiv = createAppointmentElement(appointment);
+                        scheduleDiv.appendChild(appointmentDiv);
+                    });
+                }
+            }
+
+            if (!hasAppointments) {
+                const noAppointments = document.createElement('div');
+                noAppointments.className = 'text-center text-gray-500 py-4';
+                noAppointments.textContent = 'No appointments scheduled for this week';
+                scheduleDiv.appendChild(noAppointments);
+            }
+        }
+
+        function createAppointmentElement(appointment) {
+            const div = document.createElement('div');
+            div.className = 'flex items-center justify-between p-4 bg-gray-50 rounded-lg';
+            
+            div.innerHTML = `
+                <div class="flex items-center space-x-4">
+                    <div class="w-16 text-center">
+                        <p class="font-medium">${appointment.time}</p>
+                        <p class="text-sm text-gray-500">${appointment.duration} min</p>
+                    </div>
+                    <div class="h-12 w-1 bg-blue-600 rounded-full"></div>
+                    <div>
+                        <p class="font-medium">${appointment.patient}</p>
+                        <p class="text-sm text-gray-500">${appointment.treatment}</p>
+                    </div>
+                </div>
+                <div class="flex space-x-2">
+                    <button onclick="openEditAppointmentModal(${appointment.id})" class="p-2 text-blue-600 hover:bg-blue-50 rounded-lg">
+                        <i class="fas fa-edit"></i>
+                    </button>
+                    <button onclick="openDeleteAppointmentModal(${appointment.id})" class="p-2 text-red-600 hover:bg-red-50 rounded-lg">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            `;
+            
+            return div;
+        }
+
+        // Edit Appointment Modal Functions
+        function openEditAppointmentModal(appointmentId) {
+            document.getElementById('editAppointmentId').value = appointmentId;
+            // Here you would fetch appointment data and populate the form
+            document.getElementById('editAppointmentModal').classList.remove('hidden');
+        }
+
+        function closeEditAppointmentModal() {
+            document.getElementById('editAppointmentModal').classList.add('hidden');
+        }
+
+        // Delete Appointment Modal Functions
+        function openDeleteAppointmentModal(appointmentId) {
+            document.getElementById('deleteAppointmentModal').dataset.appointmentId = appointmentId;
+            document.getElementById('deleteAppointmentModal').classList.remove('hidden');
+        }
+
+        function closeDeleteAppointmentModal() {
+            document.getElementById('deleteAppointmentModal').classList.add('hidden');
+        }
+
+        function confirmDeleteAppointment() {
+            const appointmentId = document.getElementById('deleteAppointmentModal').dataset.appointmentId;
+            // Here you would handle the deletion
+            closeDeleteAppointmentModal();
+        }
+
+        // Form Submissions
+        document.getElementById('editAppointmentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Here you would handle the form submission
+            closeEditAppointmentModal();
+        });
+
+        // Initialize calendar view
+        updateCalendarView();
+
+        // Add these new functions at the beginning of your script section
+        function toggleNotifications() {
+            const dropdown = document.getElementById('notificationDropdown');
+            dropdown.classList.toggle('hidden');
+        }
+
+        function markAllAsRead() {
+            // Add your mark all as read logic here
+            const notificationDot = document.querySelector('.fa-bell').nextElementSibling;
+            notificationDot.classList.add('hidden');
+        }
+
+        // Close notification dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const dropdown = document.getElementById('notificationDropdown');
+            const bellButton = event.target.closest('button');
+            
+            if (!bellButton && !dropdown.contains(event.target)) {
+                dropdown.classList.add('hidden');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+        const sidebar = document.getElementById('sidebar');
+        const mainContent = document.querySelector('.flex-1');
+
+        mobileMenuToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (window.innerWidth < 768 && 
+                !sidebar.contains(e.target) && 
+                !mobileMenuToggle.contains(e.target)) {
+                sidebar.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html> 

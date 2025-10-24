@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Treatments - Dental Management System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @media (max-width: 768px) {
+            .mobile-menu {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease-in-out;
+            }
+            .mobile-menu.active {
+                transform: translateX(0);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <!-- Mobile Menu Toggle -->
+    <button id="mobileMenuToggle" class="md:hidden fixed top-4 left-4 z-50 p-2 bg-white rounded-lg shadow-lg">
+        <i class="fas fa-bars text-gray-600"></i>
+    </button>
+
+    <!-- Sidebar -->
+    <div class="flex h-screen">
+        <div id="sidebar" class="mobile-menu fixed md:static w-64 bg-white shadow-lg h-full z-40">
+            <div class="p-4">
+                <h1 class="text-2xl font-bold text-blue-600">DentalCare</h1>
+            </div>
+            <nav class="mt-4">
+                <a href="index.html" class="flex items-center px-4 py-3 text-gray-700 hover:bg-gray-100">
+                    <i class="fas fa-home w-6"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="appointments.html" class="flex items-center px-4 py-3 text-gray-700 hover:bg-gray-100">
+                    <i class="fas fa-calendar w-6"></i>
+                    <span>Appointments</span>
+                </a>
+                <a href="patients.html" class="flex items-center px-4 py-3 text-gray-700 hover:bg-gray-100">
+                    <i class="fas fa-user w-6"></i>
+                    <span>Patients</span>
+                </a>
+                <a href="treatments.html" class="flex items-center px-4 py-3 text-gray-700 bg-gray-100">
+                    <i class="fas fa-tooth w-6"></i>
+                    <span>Treatments</span>
+                </a>
+                <a href="billing.html" class="flex items-center px-4 py-3 text-gray-700 hover:bg-gray-100">
+                    <i class="fas fa-file-invoice-dollar w-6"></i>
+                    <span>Billing</span>
+                </a>
+                <a href="reports.html" class="flex items-center px-4 py-3 text-gray-700 hover:bg-gray-100">
+                    <i class="fas fa-chart-bar w-6"></i>
+                    <span>Reports</span>
+                </a>
+                <a href="settings.html" class="flex items-center px-4 py-3 text-gray-700 hover:bg-gray-100">
+                    <i class="fas fa-cog w-6"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+        </div>
+
+        <!-- Main Content -->
+        <div class="flex-1 overflow-auto md:ml-0">
+            <!-- Top Navigation -->
+            <header class="bg-white shadow-sm">
+                <div class="flex items-center justify-between px-4 md:px-6 py-4">
+                    <div class="flex items-center flex-1">
+                        <input type="text" placeholder="Search treatments..." class="w-full md:w-auto px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div class="flex items-center space-x-4 ml-4">
+                        <div class="relative">
+                            <button onclick="toggleNotifications()" class="p-2 text-gray-600 hover:bg-gray-100 rounded-full relative">
+                                <i class="fas fa-bell"></i>
+                                <span class="absolute top-0 right-0 w-2 h-2 bg-red-500 rounded-full"></span>
+                            </button>
+                            <!-- Notification Dropdown -->
+                            <div id="notificationDropdown" class="hidden absolute right-0 mt-2 w-80 bg-white rounded-lg shadow-lg z-50">
+                                <div class="p-4 border-b">
+                                    <div class="flex justify-between items-center">
+                                        <h3 class="text-lg font-semibold">Notifications</h3>
+                                        <button onclick="markAllAsRead()" class="text-sm text-blue-600 hover:text-blue-800">Mark all as read</button>
+                                    </div>
+                                </div>
+                                <div class="max-h-96 overflow-y-auto">
+                                    <div class="p-4 border-b hover:bg-gray-50 cursor-pointer">
+                                        <div class="flex items-start space-x-3">
+                                            <div class="flex-shrink-0">
+                                                <i class="fas fa-calendar-check text-blue-500"></i>
+                                            </div>
+                                            <div class="flex-1">
+                                                <p class="text-sm font-medium text-gray-900">New Appointment</p>
+                                                <p class="text-sm text-gray-500">John Doe scheduled a dental cleaning for tomorrow at 9:00 AM</p>
+                                                <p class="text-xs text-gray-400 mt-1">2 minutes ago</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="p-4 border-b hover:bg-gray-50 cursor-pointer">
+                                        <div class="flex items-start space-x-3">
+                                            <div class="flex-shrink-0">
+                                                <i class="fas fa-money-bill-wave text-green-500"></i>
+                                            </div>
+                                            <div class="flex-1">
+                                                <p class="text-sm font-medium text-gray-900">Payment Received</p>
+                                                <p class="text-sm text-gray-500">Payment of $150 received from Sarah Johnson</p>
+                                                <p class="text-xs text-gray-400 mt-1">1 hour ago</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="p-4 border-b hover:bg-gray-50 cursor-pointer">
+                                        <div class="flex items-start space-x-3">
+                                            <div class="flex-shrink-0">
+                                                <i class="fas fa-clock text-yellow-500"></i>
+                                            </div>
+                                            <div class="flex-1">
+                                                <p class="text-sm font-medium text-gray-900">Appointment Reminder</p>
+                                                <p class="text-sm text-gray-500">Reminder: You have an appointment with Mike Wilson in 30 minutes</p>
+                                                <p class="text-xs text-gray-400 mt-1">2 hours ago</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="p-4 border-t">
+                                    <a href="notifications.html" class="block text-center text-sm text-blue-600 hover:text-blue-800">
+                                        View all notifications
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <img src="https://via.placeholder.com/40" alt="Profile" class="w-10 h-10 rounded-full">
+                            <span class="text-gray-700">Dr. Smith</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Treatments Content -->
+            <main class="p-4 md:p-6">
+                <!-- Header -->
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+                    <h1 class="text-2xl font-semibold">Treatments</h1>
+                    <div class="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
+                        <button onclick="openCategoriesModal()" class="w-full sm:w-auto bg-gray-600 text-white px-4 py-2 rounded-lg hover:bg-gray-700">
+                            <i class="fas fa-tags mr-2"></i>Manage Categories
+                        </button>
+                        <button onclick="openNewTreatmentModal()" class="w-full sm:w-auto bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
+                            <i class="fas fa-plus mr-2"></i>Add New Treatment
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Treatment Categories -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 mb-6">
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-semibold">Preventive Care</h3>
+                            <span class="px-3 py-1 bg-blue-100 text-blue-600 rounded-full text-sm">12 Treatments</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">Regular checkups and cleanings to maintain oral health</p>
+                        <button onclick="filterTreatments('preventive')" class="text-blue-600 hover:text-blue-800">View All</button>
+                    </div>
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-semibold">Restorative</h3>
+                            <span class="px-3 py-1 bg-green-100 text-green-600 rounded-full text-sm">8 Treatments</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">Procedures to repair damaged teeth and restore function</p>
+                        <button onclick="filterTreatments('restorative')" class="text-blue-600 hover:text-blue-800">View All</button>
+                    </div>
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-semibold">Cosmetic</h3>
+                            <span class="px-3 py-1 bg-purple-100 text-purple-600 rounded-full text-sm">6 Treatments</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">Procedures to improve the appearance of teeth</p>
+                        <button onclick="filterTreatments('cosmetic')" class="text-blue-600 hover:text-blue-800">View All</button>
+                    </div>
+                </div>
+
+                <!-- Treatments List -->
+                <div class="bg-white rounded-lg shadow">
+                    <div class="p-4 md:p-6">
+                        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-4">
+                            <h2 class="text-xl font-semibold">All Treatments</h2>
+                            <button onclick="clearFilters()" id="clearFiltersBtn" class="hidden text-sm text-gray-600 hover:text-gray-800">
+                                Clear Filters
+                            </button>
+                        </div>
+                        <div class="overflow-x-auto -mx-4 md:mx-0">
+                            <div class="min-w-full inline-block align-middle">
+                                <div class="overflow-hidden">
+                                    <table class="min-w-full divide-y divide-gray-200">
+                                        <thead class="bg-gray-50">
+                                            <tr>
+                                                <th class="px-4 md:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Treatment</th>
+                                                <th class="px-4 md:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Category</th>
+                                                <th class="px-4 md:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Duration</th>
+                                                <th class="px-4 md:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Price</th>
+                                                <th class="px-4 md:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                                <th class="px-4 md:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="bg-white divide-y divide-gray-200" id="treatmentsTableBody">
+                                            <!-- Treatment rows will be dynamically populated -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- New Treatment Modal -->
+    <div id="newTreatmentModal" class="hidden fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full">
+        <div class="relative top-20 mx-auto p-5 border w-[90%] md:w-[600px] shadow-lg rounded-md bg-white">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-medium text-gray-900">Add New Treatment</h3>
+                <button onclick="closeNewTreatmentModal()" class="text-gray-400 hover:text-gray-500">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="newTreatmentForm" class="space-y-4">
+                <!-- Treatment Information -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Treatment Name</label>
+                    <input type="text" name="name" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Description</label>
+                    <textarea name="description" rows="2" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Enter treatment description..."></textarea>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Category</label>
+                        <select name="category" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="">Select Category</option>
+                            <option value="preventive">Preventive Care</option>
+                            <option value="restorative">Restorative</option>
+                            <option value="cosmetic">Cosmetic</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Duration (minutes)</label>
+                        <input type="number" name="duration" required min="15" step="15" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Price ($)</label>
+                        <input type="number" name="price" required min="0" step="0.01" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Status</label>
+                        <select name="status" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Additional Information -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Additional Notes</label>
+                    <textarea name="notes" rows="2" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Enter any additional notes..."></textarea>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="flex justify-end space-x-3 pt-4 border-t">
+                    <button type="button" onclick="closeNewTreatmentModal()" class="px-4 py-2 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300">
+                        Cancel
+                    </button>
+                    <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+                        Add Treatment
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Treatment Modal -->
+    <div id="editTreatmentModal" class="hidden fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full">
+        <div class="relative top-20 mx-auto p-5 border w-[600px] shadow-lg rounded-md bg-white">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-medium text-gray-900">Edit Treatment</h3>
+                <button onclick="closeEditTreatmentModal()" class="text-gray-400 hover:text-gray-500">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="editTreatmentForm" class="space-y-4">
+                <!-- Treatment Information -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Treatment Name</label>
+                    <input type="text" name="name" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Description</label>
+                    <textarea name="description" rows="2" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Enter treatment description..."></textarea>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Category</label>
+                        <select name="category" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="">Select Category</option>
+                            <option value="preventive">Preventive Care</option>
+                            <option value="restorative">Restorative</option>
+                            <option value="cosmetic">Cosmetic</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Duration (minutes)</label>
+                        <input type="number" name="duration" required min="15" step="15" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Price ($)</label>
+                        <input type="number" name="price" required min="0" step="0.01" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Status</label>
+                        <select name="status" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Additional Information -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Additional Notes</label>
+                    <textarea name="notes" rows="2" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Enter any additional notes..."></textarea>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="flex justify-end space-x-3 pt-4 border-t">
+                    <button type="button" onclick="closeEditTreatmentModal()" class="px-4 py-2 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300">
+                        Cancel
+                    </button>
+                    <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+                        Save Changes
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Delete Treatment Modal -->
+    <div id="deleteTreatmentModal" class="hidden fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full">
+        <div class="relative top-20 mx-auto p-5 border w-[400px] shadow-lg rounded-md bg-white">
+            <div class="text-center">
+                <div class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-red-100 mb-4">
+                    <i class="fas fa-exclamation-triangle text-red-600"></i>
+                </div>
+                <h3 class="text-lg font-medium text-gray-900 mb-2">Delete Treatment</h3>
+                <p class="text-sm text-gray-500 mb-4">Are you sure you want to delete this treatment? This action cannot be undone.</p>
+                <div class="flex justify-center space-x-3">
+                    <button onclick="closeDeleteTreatmentModal()" class="px-4 py-2 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300">
+                        Cancel
+                    </button>
+                    <button onclick="confirmDeleteTreatment()" class="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700">
+                        Delete
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Categories Management Modal -->
+    <div id="categoriesModal" class="hidden fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full">
+        <div class="relative top-20 mx-auto p-5 border w-[800px] shadow-lg rounded-md bg-white">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-medium text-gray-900">Manage Treatment Categories</h3>
+                <button onclick="closeCategoriesModal()" class="text-gray-400 hover:text-gray-500">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <!-- Add New Category Form -->
+            <form id="newCategoryForm" class="mb-6 p-4 bg-gray-50 rounded-lg">
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Category Name</label>
+                        <input type="text" name="name" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Color</label>
+                        <div class="flex space-x-2">
+                            <input type="color" name="color" value="#3B82F6" class="w-12 h-10 rounded-lg cursor-pointer">
+                            <input type="text" name="colorText" value="#3B82F6" class="flex-1 px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Description</label>
+                    <textarea name="description" rows="2" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Enter category description..."></textarea>
+                </div>
+                <div class="mt-4 flex justify-end">
+                    <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+                        Add Category
+                    </button>
+                </div>
+            </form>
+
+            <!-- Categories List -->
+            <div class="space-y-4">
+                <h4 class="font-medium text-gray-900">Existing Categories</h4>
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead>
+                            <tr class="text-left border-b">
+                                <th class="pb-3">Name</th>
+                                <th class="pb-3">Description</th>
+                                <th class="pb-3">Treatments</th>
+                                <th class="pb-3">Color</th>
+                                <th class="pb-3">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="categoriesTableBody">
+                            <!-- Categories will be dynamically populated -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Category Modal -->
+    <div id="editCategoryModal" class="hidden fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full">
+        <div class="relative top-20 mx-auto p-5 border w-[600px] shadow-lg rounded-md bg-white">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-medium text-gray-900">Edit Category</h3>
+                <button onclick="closeEditCategoryModal()" class="text-gray-400 hover:text-gray-500">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="editCategoryForm" class="space-y-4">
+                <input type="hidden" name="categoryId">
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Category Name</label>
+                        <input type="text" name="name" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Color</label>
+                        <div class="flex space-x-2">
+                            <input type="color" name="color" value="#3B82F6" class="w-12 h-10 rounded-lg cursor-pointer">
+                            <input type="text" name="colorText" value="#3B82F6" class="flex-1 px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Description</label>
+                    <textarea name="description" rows="2" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Enter category description..."></textarea>
+                </div>
+                <div class="flex justify-end space-x-3 pt-4 border-t">
+                    <button type="button" onclick="closeEditCategoryModal()" class="px-4 py-2 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300">
+                        Cancel
+                    </button>
+                    <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+                        Save Changes
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Delete Category Modal -->
+    <div id="deleteCategoryModal" class="hidden fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full">
+        <div class="relative top-20 mx-auto p-5 border w-[400px] shadow-lg rounded-md bg-white">
+            <div class="text-center">
+                <div class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-red-100 mb-4">
+                    <i class="fas fa-exclamation-triangle text-red-600"></i>
+                </div>
+                <h3 class="text-lg font-medium text-gray-900 mb-2">Delete Category</h3>
+                <p class="text-sm text-gray-500 mb-4">Are you sure you want to delete this category? This action cannot be undone and will affect all treatments in this category.</p>
+                <div class="flex justify-center space-x-3">
+                    <button onclick="closeDeleteCategoryModal()" class="px-4 py-2 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300">
+                        Cancel
+                    </button>
+                    <button onclick="confirmDeleteCategory()" class="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700">
+                        Delete
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+        const sidebar = document.getElementById('sidebar');
+        const mainContent = document.querySelector('.flex-1');
+
+        mobileMenuToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (window.innerWidth < 768 && 
+                !sidebar.contains(e.target) && 
+                !mobileMenuToggle.contains(e.target)) {
+                sidebar.classList.remove('active');
+            }
+        });
+
+        // Add notification functions
+        function toggleNotifications() {
+            const dropdown = document.getElementById('notificationDropdown');
+            dropdown.classList.toggle('hidden');
+        }
+
+        function markAllAsRead() {
+            const notificationDot = document.querySelector('.fa-bell').nextElementSibling;
+            notificationDot.classList.add('hidden');
+        }
+
+        // Global categories array
+        const categories = [
+            {
+                id: 1,
+                name: 'Preventive Care',
+                description: 'Regular checkups and cleanings to maintain oral health',
+                color: '#3B82F6',
+                treatmentCount: 12
+            },
+            {
+                id: 2,
+                name: 'Restorative',
+                description: 'Procedures to repair damaged teeth and restore function',
+                color: '#10B981',
+                treatmentCount: 8
+            },
+            {
+                id: 3,
+                name: 'Cosmetic',
+                description: 'Procedures to improve the appearance of teeth',
+                color: '#8B5CF6',
+                treatmentCount: 6
+            }
+        ];
+
+        // Categories Management Functions
+        function openCategoriesModal() {
+            document.getElementById('categoriesModal').classList.remove('hidden');
+            loadCategories();
+        }
+
+        function closeCategoriesModal() {
+            document.getElementById('categoriesModal').classList.add('hidden');
+        }
+
+        function loadCategories() {
+            const tbody = document.getElementById('categoriesTableBody');
+            tbody.innerHTML = categories.map(category => `
+                <tr class="border-b">
+                    <td class="py-4">
+                        <div class="flex items-center">
+                            <div class="w-3 h-3 rounded-full mr-2" style="background-color: ${category.color}"></div>
+                            ${category.name}
+                        </div>
+                    </td>
+                    <td class="py-4">${category.description}</td>
+                    <td class="py-4">${category.treatmentCount} treatments</td>
+                    <td class="py-4">
+                        <div class="flex items-center">
+                            <div class="w-6 h-6 rounded-full mr-2" style="background-color: ${category.color}"></div>
+                            ${category.color}
+                        </div>
+                    </td>
+                    <td class="py-4">
+                        <div class="flex space-x-2">
+                            <button type="button" onclick="openEditCategoryModal(${category.id})" class="p-2 text-blue-600 hover:bg-blue-50 rounded-lg">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button type="button" onclick="openDeleteCategoryModal(${category.id})" class="p-2 text-red-600 hover:bg-red-50 rounded-lg">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Edit Category Modal Functions
+        function openEditCategoryModal(categoryId) {
+            // Find the category data
+            const category = categories.find(cat => cat.id === categoryId);
+            if (!category) return;
+
+            // Fill the form with category data
+            const form = document.getElementById('editCategoryForm');
+            form.elements['categoryId'].value = category.id;
+            form.elements['name'].value = category.name;
+            form.elements['description'].value = category.description;
+            form.elements['color'].value = category.color;
+            form.elements['colorText'].value = category.color;
+
+            // Show the modal
+            document.getElementById('editCategoryModal').classList.remove('hidden');
+        }
+
+        function closeEditCategoryModal() {
+            document.getElementById('editCategoryModal').classList.add('hidden');
+        }
+
+        // Delete Category Modal Functions
+        let currentCategoryId = null;
+
+        function openDeleteCategoryModal(categoryId) {
+            currentCategoryId = categoryId;
+            document.getElementById('deleteCategoryModal').classList.remove('hidden');
+        }
+
+        function closeDeleteCategoryModal() {
+            document.getElementById('deleteCategoryModal').classList.add('hidden');
+            currentCategoryId = null;
+        }
+
+        function confirmDeleteCategory() {
+            if (currentCategoryId) {
+                // Find the category to get its name for the confirmation message
+                const category = categories.find(cat => cat.id === currentCategoryId);
+                
+                // Remove the category from the array
+                const index = categories.findIndex(cat => cat.id === currentCategoryId);
+                if (index !== -1) {
+                    categories.splice(index, 1);
+                }
+                
+                // Here you would typically send a delete request to your backend
+                console.log('Deleted category:', currentCategoryId);
+                
+                // Show success message and reload categories
+                alert(`Category "${category.name}" has been deleted successfully!`);
+                loadCategories();
+                closeDeleteCategoryModal();
+            }
+        }
+
+        // Color picker synchronization for new category form
+        document.querySelector('#newCategoryForm input[name="color"]').addEventListener('input', function(e) {
+            document.querySelector('#newCategoryForm input[name="colorText"]').value = e.target.value;
+        });
+
+        document.querySelector('#newCategoryForm input[name="colorText"]').addEventListener('input', function(e) {
+            document.querySelector('#newCategoryForm input[name="color"]').value = e.target.value;
+        });
+
+        // Color picker synchronization for edit category form
+        document.querySelector('#editCategoryForm input[name="color"]').addEventListener('input', function(e) {
+            document.querySelector('#editCategoryForm input[name="colorText"]').value = e.target.value;
+        });
+
+        document.querySelector('#editCategoryForm input[name="colorText"]').addEventListener('input', function(e) {
+            document.querySelector('#editCategoryForm input[name="color"]').value = e.target.value;
+        });
+
+        // New category form submission handler
+        document.getElementById('newCategoryForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const categoryData = {
+                name: formData.get('name'),
+                description: formData.get('description'),
+                color: formData.get('color')
+            };
+            
+            // Here you would typically send this data to your backend
+            console.log('New category data:', categoryData);
+            
+            // Show success message and reload categories
+            alert('Category added successfully!');
+            loadCategories();
+            e.target.reset();
+        });
+
+        // Edit category form submission handler
+        document.getElementById('editCategoryForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const categoryData = {
+                id: formData.get('categoryId'),
+                name: formData.get('name'),
+                description: formData.get('description'),
+                color: formData.get('color')
+            };
+            
+            // Here you would typically send this data to your backend
+            console.log('Updated category data:', categoryData);
+            
+            // Update the category in the local array
+            const index = categories.findIndex(cat => cat.id === parseInt(categoryData.id));
+            if (index !== -1) {
+                categories[index] = {
+                    ...categories[index],
+                    name: categoryData.name,
+                    description: categoryData.description,
+                    color: categoryData.color
+                };
+            }
+            
+            // Show success message and reload categories
+            alert('Category updated successfully!');
+            loadCategories();
+            closeEditCategoryModal();
+        });
+
+        // New Treatment Modal Functions
+        function openNewTreatmentModal() {
+            document.getElementById('newTreatmentModal').classList.remove('hidden');
+        }
+
+        function closeNewTreatmentModal() {
+            document.getElementById('newTreatmentModal').classList.add('hidden');
+        }
+
+        // Edit Treatment Modal Functions
+        function openEditTreatmentModal(treatmentId) {
+            // In a real application, you would fetch treatment data based on the ID
+            const treatmentData = {
+                name: treatmentId === '1' ? "Dental Cleaning" : "Root Canal",
+                description: treatmentId === '1' ? "Regular cleaning and checkup" : "Endodontic treatment",
+                category: treatmentId === '1' ? "preventive" : "restorative",
+                duration: treatmentId === '1' ? 60 : 120,
+                price: treatmentId === '1' ? 100 : 800,
+                status: "active",
+                notes: treatmentId === '1' ? "Recommended every 6 months" : "Requires follow-up appointment"
+            };
+
+            // Fill the form with treatment data
+            const form = document.getElementById('editTreatmentForm');
+            for (const [key, value] of Object.entries(treatmentData)) {
+                const input = form.elements[key];
+                if (input) {
+                    input.value = value;
+                }
+            }
+
+            document.getElementById('editTreatmentModal').classList.remove('hidden');
+        }
+
+        function closeEditTreatmentModal() {
+            document.getElementById('editTreatmentModal').classList.add('hidden');
+        }
+
+        // Delete Treatment Modal Functions
+        let currentTreatmentId = null;
+
+        function openDeleteTreatmentModal(treatmentId) {
+            currentTreatmentId = treatmentId;
+            document.getElementById('deleteTreatmentModal').classList.remove('hidden');
+        }
+
+        function closeDeleteTreatmentModal() {
+            document.getElementById('deleteTreatmentModal').classList.add('hidden');
+            currentTreatmentId = null;
+        }
+
+        function confirmDeleteTreatment() {
+            if (currentTreatmentId) {
+                // In a real application, you would send a delete request to your backend
+                alert('Treatment deleted successfully!');
+                closeDeleteTreatmentModal();
+            }
+        }
+
+        // Form Submissions
+        document.getElementById('newTreatmentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Here you would handle the form submission to create a new treatment
+            closeNewTreatmentModal();
+            alert('Treatment added successfully!');
+        });
+
+        document.getElementById('editTreatmentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Here you would handle the form submission to update the treatment
+            closeEditTreatmentModal();
+            alert('Treatment updated successfully!');
+        });
+
+        // Close modals when clicking outside
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.add('hidden');
+                }
+            });
+        });
+
+        // Update table buttons
+        document.querySelectorAll('.fa-edit').forEach(button => {
+            button.parentElement.onclick = function() {
+                openEditTreatmentModal(this.closest('tr').dataset.id);
+            };
+        });
+
+        document.querySelectorAll('.fa-trash').forEach(button => {
+            button.parentElement.onclick = function() {
+                openDeleteTreatmentModal(this.closest('tr').dataset.id);
+            };
+        });
+
+        // Add click handler to "Add New Treatment" button
+        document.querySelector('button:has(.fa-plus)').onclick = openNewTreatmentModal;
+
+        // Treatment Data
+        const treatments = [
+            {
+                id: 1,
+                name: "Dental Cleaning",
+                description: "Regular cleaning and checkup",
+                category: "preventive",
+                duration: 60,
+                price: 100,
+                status: "active"
+            },
+            {
+                id: 2,
+                name: "Root Canal",
+                description: "Endodontic treatment",
+                category: "restorative",
+                duration: 120,
+                price: 800,
+                status: "active"
+            },
+            {
+                id: 3,
+                name: "Teeth Whitening",
+                description: "Professional teeth whitening treatment",
+                category: "cosmetic",
+                duration: 90,
+                price: 300,
+                status: "active"
+            },
+            {
+                id: 4,
+                name: "Dental X-Ray",
+                description: "Full mouth X-ray examination",
+                category: "preventive",
+                duration: 30,
+                price: 150,
+                status: "active"
+            },
+            {
+                id: 5,
+                name: "Dental Filling",
+                description: "Cavity filling with composite material",
+                category: "restorative",
+                duration: 45,
+                price: 200,
+                status: "active"
+            },
+            {
+                id: 6,
+                name: "Dental Veneers",
+                description: "Porcelain veneers for smile enhancement",
+                category: "cosmetic",
+                duration: 120,
+                price: 1000,
+                status: "active"
+            }
+        ];
+
+        // Function to render treatment rows
+        function renderTreatments(filteredTreatments = treatments) {
+            const tbody = document.getElementById('treatmentsTableBody');
+            tbody.innerHTML = '';
+
+            filteredTreatments.forEach(treatment => {
+                const row = document.createElement('tr');
+                row.className = 'border-b';
+                row.dataset.id = treatment.id;
+                
+                row.innerHTML = `
+                    <td class="py-4">
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-tooth text-blue-600"></i>
+                            </div>
+                            <div class="ml-3">
+                                <p class="font-medium">${treatment.name}</p>
+                                <p class="text-sm text-gray-500">${treatment.description}</p>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="py-4">
+                        <span class="px-3 py-1 bg-${getCategoryColor(treatment.category)}-100 text-${getCategoryColor(treatment.category)}-600 rounded-full text-sm">${treatment.category.charAt(0).toUpperCase() + treatment.category.slice(1)}</span>
+                    </td>
+                    <td class="py-4">${treatment.duration} min</td>
+                    <td class="py-4">$${treatment.price}</td>
+                    <td class="py-4">
+                        <span class="px-3 py-1 bg-green-100 text-green-600 rounded-full text-sm">${treatment.status.charAt(0).toUpperCase() + treatment.status.slice(1)}</span>
+                    </td>
+                    <td class="py-4">
+                        <div class="flex space-x-2">
+                            <button onclick="openEditTreatmentModal(${treatment.id})" class="p-2 text-blue-600 hover:bg-blue-50 rounded-lg">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button onclick="openDeleteTreatmentModal(${treatment.id})" class="p-2 text-red-600 hover:bg-red-50 rounded-lg">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                `;
+                
+                tbody.appendChild(row);
+            });
+        }
+
+        // Function to get category color
+        function getCategoryColor(category) {
+            switch(category) {
+                case 'preventive':
+                    return 'blue';
+                case 'restorative':
+                    return 'green';
+                case 'cosmetic':
+                    return 'purple';
+                default:
+                    return 'gray';
+            }
+        }
+
+        // Function to filter treatments
+        function filterTreatments(category) {
+            const filteredTreatments = treatments.filter(treatment => treatment.category === category);
+            renderTreatments(filteredTreatments);
+            document.getElementById('clearFiltersBtn').classList.remove('hidden');
+        }
+
+        // Function to clear filters
+        function clearFilters() {
+            renderTreatments();
+            document.getElementById('clearFiltersBtn').classList.add('hidden');
+        }
+
+        // Initialize treatments table
+        document.addEventListener('DOMContentLoaded', function() {
+            renderTreatments();
+        });
+    </script>
+</body>
+</html> 

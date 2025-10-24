@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Billing - Dental Management System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        @media (max-width: 768px) {
+            .mobile-menu {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease-in-out;
+            }
+            .mobile-menu.active {
+                transform: translateX(0);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <!-- Mobile Menu Toggle -->
+    <button id="mobileMenuToggle" class="md:hidden fixed top-4 left-4 z-50 p-2 bg-white rounded-lg shadow-lg">
+        <i class="fas fa-bars text-gray-600"></i>
+    </button>
+
+    <!-- Sidebar -->
+    <div class="flex h-screen">
+        <div id="sidebar" class="mobile-menu fixed md:static w-64 bg-white shadow-lg h-full z-40">
+            <div class="p-4">
+                <h1 class="text-2xl font-bold text-blue-600">DentalCare</h1>
+            </div>
+            <nav class="mt-4">
+                <a href="index.html" class="flex items-center px-4 py-3 text-gray-700 hover:bg-gray-100">
+                    <i class="fas fa-home w-6"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="appointments.html" class="flex items-center px-4 py-3 text-gray-700 hover:bg-gray-100">
+                    <i class="fas fa-calendar w-6"></i>
+                    <span>Appointments</span>
+                </a>
+                <a href="patients.html" class="flex items-center px-4 py-3 text-gray-700 hover:bg-gray-100">
+                    <i class="fas fa-user w-6"></i>
+                    <span>Patients</span>
+                </a>
+                <a href="treatments.html" class="flex items-center px-4 py-3 text-gray-700 hover:bg-gray-100">
+                    <i class="fas fa-tooth w-6"></i>
+                    <span>Treatments</span>
+                </a>
+                <a href="billing.html" class="flex items-center px-4 py-3 text-gray-700 bg-gray-100">
+                    <i class="fas fa-file-invoice-dollar w-6"></i>
+                    <span>Billing</span>
+                </a>
+                <a href="reports.html" class="flex items-center px-4 py-3 text-gray-700 hover:bg-gray-100">
+                    <i class="fas fa-chart-bar w-6"></i>
+                    <span>Reports</span>
+                </a>
+                <a href="settings.html" class="flex items-center px-4 py-3 text-gray-700 hover:bg-gray-100">
+                    <i class="fas fa-cog w-6"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+        </div>
+
+        <!-- Main Content -->
+        <div class="flex-1 overflow-auto md:ml-0">
+            <!-- Top Navigation -->
+            <header class="bg-white shadow-sm">
+                <div class="flex items-center justify-between px-4 md:px-6 py-4">
+                    <div class="flex items-center flex-1">
+                        <input type="text" placeholder="Search invoices..." class="w-full md:w-auto px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div class="flex items-center space-x-4 ml-4">
+                        <div class="relative">
+                            <button onclick="toggleNotifications()" class="p-2 text-gray-600 hover:bg-gray-100 rounded-full relative">
+                                <i class="fas fa-bell"></i>
+                                <span class="absolute top-0 right-0 w-2 h-2 bg-red-500 rounded-full"></span>
+                            </button>
+                            <!-- Notification Dropdown -->
+                            <div id="notificationDropdown" class="hidden absolute right-0 mt-2 w-80 bg-white rounded-lg shadow-lg z-50">
+                                <div class="p-4 border-b">
+                                    <div class="flex justify-between items-center">
+                                        <h3 class="text-lg font-semibold">Notifications</h3>
+                                        <button onclick="markAllAsRead()" class="text-sm text-blue-600 hover:text-blue-800">Mark all as read</button>
+                                    </div>
+                                </div>
+                                <div class="max-h-96 overflow-y-auto">
+                                    <div class="p-4 border-b hover:bg-gray-50 cursor-pointer">
+                                        <div class="flex items-start space-x-3">
+                                            <div class="flex-shrink-0">
+                                                <i class="fas fa-calendar-check text-blue-500"></i>
+                                            </div>
+                                            <div class="flex-1">
+                                                <p class="text-sm font-medium text-gray-900">New Appointment</p>
+                                                <p class="text-sm text-gray-500">John Doe scheduled a dental cleaning for tomorrow at 9:00 AM</p>
+                                                <p class="text-xs text-gray-400 mt-1">2 minutes ago</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="p-4 border-b hover:bg-gray-50 cursor-pointer">
+                                        <div class="flex items-start space-x-3">
+                                            <div class="flex-shrink-0">
+                                                <i class="fas fa-money-bill-wave text-green-500"></i>
+                                            </div>
+                                            <div class="flex-1">
+                                                <p class="text-sm font-medium text-gray-900">Payment Received</p>
+                                                <p class="text-sm text-gray-500">Payment of $150 received from Sarah Johnson</p>
+                                                <p class="text-xs text-gray-400 mt-1">1 hour ago</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="p-4 border-b hover:bg-gray-50 cursor-pointer">
+                                        <div class="flex items-start space-x-3">
+                                            <div class="flex-shrink-0">
+                                                <i class="fas fa-clock text-yellow-500"></i>
+                                            </div>
+                                            <div class="flex-1">
+                                                <p class="text-sm font-medium text-gray-900">Appointment Reminder</p>
+                                                <p class="text-sm text-gray-500">Reminder: You have an appointment with Mike Wilson in 30 minutes</p>
+                                                <p class="text-xs text-gray-400 mt-1">2 hours ago</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="p-4 border-t">
+                                    <a href="notifications.html" class="block text-center text-sm text-blue-600 hover:text-blue-800">
+                                        View all notifications
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <img src="https://i.pinimg.com/736x/3a/2d/8c/3a2d8c6da2e2b0e2f78df4d438ce0c10.jpg" alt="Profile" class="w-10 h-10 rounded-full">
+                            <span class="text-gray-700">Dr. Smith</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Billing Content -->
+            <main class="p-4 md:p-6">
+                <!-- Header -->
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+                    <h1 class="text-2xl font-semibold">Billing</h1>
+                    <button onclick="openCreateInvoiceModal()" class="w-full sm:w-auto bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
+                        <i class="fas fa-plus mr-2"></i>Create Invoice
+                    </button>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 mb-6">
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <div class="flex items-center">
+                            <div class="p-3 bg-blue-100 rounded-full">
+                                <i class="fas fa-dollar-sign text-blue-600"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="text-gray-500 text-sm">Total Revenue</h3>
+                                <p class="text-2xl font-semibold">$24,500</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <div class="flex items-center">
+                            <div class="p-3 bg-green-100 rounded-full">
+                                <i class="fas fa-check-circle text-green-600"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="text-gray-500 text-sm">Paid Invoices</h3>
+                                <p class="text-2xl font-semibold">156</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <div class="flex items-center">
+                            <div class="p-3 bg-yellow-100 rounded-full">
+                                <i class="fas fa-clock text-yellow-600"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="text-gray-500 text-sm">Pending</h3>
+                                <p class="text-2xl font-semibold">23</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <div class="flex items-center">
+                            <div class="p-3 bg-red-100 rounded-full">
+                                <i class="fas fa-exclamation-circle text-red-600"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="text-gray-500 text-sm">Overdue</h3>
+                                <p class="text-2xl font-semibold">8</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Invoices -->
+                <div class="bg-white rounded-lg shadow mb-6">
+                    <div class="p-4 md:p-6">
+                        <h2 class="text-xl font-semibold mb-4">Recent Invoices</h2>
+                        <div class="overflow-x-auto -mx-4 md:mx-0">
+                            <div class="min-w-full inline-block align-middle">
+                                <div class="overflow-hidden">
+                                    <table class="min-w-full divide-y divide-gray-200">
+                                        <thead class="bg-gray-50">
+                                            <tr>
+                                                <th class="px-4 md:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Invoice</th>
+                                                <th class="px-4 md:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Patient</th>
+                                                <th class="px-4 md:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
+                                                <th class="px-4 md:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Amount</th>
+                                                <th class="px-4 md:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                                <th class="px-4 md:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="bg-white divide-y divide-gray-200">
+                                            <tr class="border-b">
+                                                <td class="py-4">
+                                                    <div class="flex items-center">
+                                                        <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                                                            <i class="fas fa-file-invoice text-blue-600"></i>
+                                                        </div>
+                                                        <div class="ml-3">
+                                                            <p class="font-medium">INV-2024-001</p>
+                                                            <p class="text-sm text-gray-500">Dental Cleaning</p>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td class="py-4">
+                                                    <div class="flex items-center">
+                                                        <img src="https://i.pinimg.com/736x/3a/2d/8c/3a2d8c6da2e2b0e2f78df4d438ce0c10.jpg" alt="Patient" class="w-8 h-8 rounded-full">
+                                                        <span class="ml-2">John Doe</span>
+                                                    </div>
+                                                </td>
+                                                <td class="py-4">Mar 1, 2024</td>
+                                                <td class="py-4">$100.00</td>
+                                                <td class="py-4">
+                                                    <span class="px-3 py-1 bg-green-100 text-green-600 rounded-full text-sm">Paid</span>
+                                                </td>
+                                                <td class="py-4">
+                                                    <div class="flex space-x-2">
+                                                        <button class="p-2 text-blue-600 hover:bg-blue-50 rounded-lg view-invoice-btn" data-invoice-id="1">
+                                                            <i class="fas fa-eye"></i>
+                                                        </button>
+                                                        <button class="p-2 text-blue-600 hover:bg-blue-50 rounded-lg">
+                                                            <i class="fas fa-download"></i>
+                                                        </button>
+                                                        <button class="p-2 text-red-600 hover:bg-red-50 rounded-lg">
+                                                            <i class="fas fa-trash"></i>
+                                                        </button>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr class="border-b">
+                                                <td class="py-4">
+                                                    <div class="flex items-center">
+                                                        <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                                                            <i class="fas fa-file-invoice text-blue-600"></i>
+                                                        </div>
+                                                        <div class="ml-3">
+                                                            <p class="font-medium">INV-2024-002</p>
+                                                            <p class="text-sm text-gray-500">Root Canal</p>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td class="py-4">
+                                                    <div class="flex items-center">
+                                                        <img src="https://i.pinimg.com/736x/3a/2d/8c/3a2d8c6da2e2b0e2f78df4d438ce0c10.jpg" alt="Patient" class="w-8 h-8 rounded-full">
+                                                        <span class="ml-2">Sarah Johnson</span>
+                                                    </div>
+                                                </td>
+                                                <td class="py-4">Mar 2, 2024</td>
+                                                <td class="py-4">$800.00</td>
+                                                <td class="py-4">
+                                                    <span class="px-3 py-1 bg-yellow-100 text-yellow-600 rounded-full text-sm">Pending</span>
+                                                </td>
+                                                <td class="py-4">
+                                                    <div class="flex space-x-2">
+                                                        <button class="p-2 text-blue-600 hover:bg-blue-50 rounded-lg view-invoice-btn" data-invoice-id="2">
+                                                            <i class="fas fa-eye"></i>
+                                                        </button>
+                                                        <button class="p-2 text-blue-600 hover:bg-blue-50 rounded-lg">
+                                                            <i class="fas fa-download"></i>
+                                                        </button>
+                                                        <button class="p-2 text-red-600 hover:bg-red-50 rounded-lg">
+                                                            <i class="fas fa-trash"></i>
+                                                        </button>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Payment Methods -->
+                <div class="bg-white rounded-lg shadow">
+                    <div class="p-6">
+                        <h2 class="text-xl font-semibold mb-4">Payment Summary</h2>
+                        <div class="grid grid-cols-3 gap-4 mb-6">
+                            <div class="bg-blue-50 p-4 rounded-lg">
+                                <p class="text-sm text-gray-500">Total Balance</p>
+                                <p class="text-2xl font-semibold text-blue-600">$2,450.00</p>
+                            </div>
+                            <div class="bg-green-50 p-4 rounded-lg">
+                                <p class="text-sm text-gray-500">Paid Amount</p>
+                                <p class="text-2xl font-semibold text-green-600">$1,950.00</p>
+                            </div>
+                            <div class="bg-yellow-50 p-4 rounded-lg">
+                                <p class="text-sm text-gray-500">Outstanding</p>
+                                <p class="text-2xl font-semibold text-yellow-600">$500.00</p>
+                            </div>
+                        </div>
+                        <h2 class="text-xl font-semibold mb-4">Payment Methods</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div class="border rounded-lg p-4">
+                                <div class="flex items-center justify-between mb-4">
+                                    <div class="flex items-center">
+                                        <i class="fas fa-credit-card text-blue-600 text-xl"></i>
+                                        <span class="ml-2 font-medium">Credit Card</span>
+                                    </div>
+                                    <span class="text-green-600">Active</span>
+                                </div>
+                                <p class="text-gray-600 text-sm mb-4">Accept credit card payments from patients</p>
+                                <button class="text-blue-600 hover:text-blue-800">Configure</button>
+                            </div>
+                            <div class="border rounded-lg p-4">
+                                <div class="flex items-center justify-between mb-4">
+                                    <div class="flex items-center">
+                                        <i class="fas fa-money-bill-wave text-green-600 text-xl"></i>
+                                        <span class="ml-2 font-medium">Cash</span>
+                                    </div>
+                                    <span class="text-green-600">Active</span>
+                                </div>
+                                <p class="text-gray-600 text-sm mb-4">Record cash payments from patients</p>
+                                <button class="text-blue-600 hover:text-blue-800">Configure</button>
+                            </div>
+                            <div class="border rounded-lg p-4">
+                                <div class="flex items-center justify-between mb-4">
+                                    <div class="flex items-center">
+                                        <i class="fas fa-university text-purple-600 text-xl"></i>
+                                        <span class="ml-2 font-medium">Debit Card</span>
+                                    </div>
+                                    <span class="text-green-600">Active</span>
+                                </div>
+                                <p class="text-gray-600 text-sm mb-4">Accept debit card payments from patients</p>
+                                <button class="text-blue-600 hover:text-blue-800">Configure</button>
+                            </div>
+                            <div class="border rounded-lg p-4">
+                                <div class="flex items-center justify-between mb-4">
+                                    <div class="flex items-center">
+                                        <i class="fas fa-shield-alt text-red-600 text-xl"></i>
+                                        <span class="ml-2 font-medium">Insurance</span>
+                                    </div>
+                                    <span class="text-green-600">Active</span>
+                                </div>
+                                <p class="text-gray-600 text-sm mb-4">Process insurance payments</p>
+                                <button class="text-blue-600 hover:text-blue-800">Configure</button>
+                            </div>
+                            <div class="border rounded-lg p-4">
+                                <div class="flex items-center justify-between mb-4">
+                                    <div class="flex items-center">
+                                        <i class="fas fa-exchange-alt text-orange-600 text-xl"></i>
+                                        <span class="ml-2 font-medium">Bank Transfer</span>
+                                    </div>
+                                    <span class="text-green-600">Active</span>
+                                </div>
+                                <p class="text-gray-600 text-sm mb-4">Process bank transfer payments</p>
+                                <button class="text-blue-600 hover:text-blue-800">Configure</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Create Invoice Modal -->
+    <div id="createInvoiceModal" class="hidden fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full">
+        <div class="relative top-20 mx-auto p-5 border w-[90%] md:w-[800px] shadow-lg rounded-md bg-white">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-medium text-gray-900">Create New Invoice</h3>
+                <button onclick="closeCreateInvoiceModal()" class="text-gray-400 hover:text-gray-500">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="createInvoiceForm" class="space-y-4">
+                <!-- Patient Selection -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Patient</label>
+                    <select name="patient" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="">Select Patient</option>
+                        <option value="1">John Doe</option>
+                        <option value="2">Sarah Johnson</option>
+                        <option value="3">Mike Wilson</option>
+                    </select>
+                </div>
+
+                <!-- Invoice Details -->
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Invoice Date</label>
+                        <input type="date" name="date" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Due Date</label>
+                        <input type="date" name="dueDate" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                </div>
+
+                <!-- Treatment Items -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Treatment Items</label>
+                    <div id="treatmentItems" class="space-y-2">
+                        <div class="treatment-item grid grid-cols-12 gap-4 items-end">
+                            <div class="col-span-5">
+                                <select name="treatments[]" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    <option value="">Select Treatment</option>
+                                    <option value="1">Dental Cleaning - $100</option>
+                                    <option value="2">Root Canal - $800</option>
+                                    <option value="3">Teeth Whitening - $300</option>
+                                </select>
+                            </div>
+                            <div class="col-span-2">
+                                <input type="number" name="quantities[]" value="1" min="1" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div class="col-span-3">
+                                <input type="number" name="prices[]" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Price">
+                            </div>
+                            <div class="col-span-2">
+                                <button type="button" onclick="removeTreatmentItem(this)" class="p-2 text-red-600 hover:bg-red-50 rounded-lg">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="button" onclick="addTreatmentItem()" class="mt-2 text-blue-600 hover:text-blue-800">
+                        <i class="fas fa-plus mr-1"></i>Add Treatment
+                    </button>
+                </div>
+
+                <!-- Additional Notes -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Notes</label>
+                    <textarea name="notes" rows="2" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Enter any additional notes..."></textarea>
+                </div>
+
+                <!-- Payment Method -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Payment Method</label>
+                    <select name="paymentMethod" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="">Select Payment Method</option>
+                        <option value="credit_card">Credit Card</option>
+                        <option value="debit_card">Debit Card</option>
+                        <option value="cash">Cash</option>
+                        <option value="insurance">Insurance</option>
+                        <option value="bank_transfer">Bank Transfer</option>
+                    </select>
+                </div>
+
+                <!-- Totals -->
+                <div class="border-t pt-4">
+                    <div class="flex justify-between mb-2">
+                        <span class="text-gray-600">Subtotal:</span>
+                        <span id="subtotal">$0.00</span>
+                    </div>
+                    <div class="flex justify-between mb-2">
+                        <span class="text-gray-600">Tax (10%):</span>
+                        <span id="tax">$0.00</span>
+                    </div>
+                    <div class="flex justify-between font-semibold text-lg">
+                        <span>Total:</span>
+                        <span id="total">$0.00</span>
+                    </div>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="flex justify-end space-x-3 pt-4 border-t">
+                    <button type="button" onclick="closeCreateInvoiceModal()" class="px-4 py-2 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300">
+                        Cancel
+                    </button>
+                    <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+                        Create Invoice
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- View Invoice Modal -->
+    <div id="viewInvoiceModal" class="hidden fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full">
+        <div class="relative top-20 mx-auto p-5 border w-[800px] shadow-lg rounded-md bg-white">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-medium text-gray-900">Invoice Details</h3>
+                <button onclick="closeViewInvoiceModal()" class="text-gray-400 hover:text-gray-500">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="space-y-4">
+                <!-- Invoice Header -->
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <h4 class="text-sm font-medium text-gray-700">Invoice #</h4>
+                        <p id="viewInvoiceNumber" class="text-gray-900"></p>
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-medium text-gray-700">Status</h4>
+                        <p id="viewInvoiceStatus" class="text-gray-900"></p>
+                    </div>
+                </div>
+
+                <!-- Patient Info -->
+                <div>
+                    <h4 class="text-sm font-medium text-gray-700">Patient</h4>
+                    <p id="viewPatientName" class="text-gray-900"></p>
+                </div>
+
+                <!-- Dates -->
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <h4 class="text-sm font-medium text-gray-700">Invoice Date</h4>
+                        <p id="viewInvoiceDate" class="text-gray-900"></p>
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-medium text-gray-700">Due Date</h4>
+                        <p id="viewDueDate" class="text-gray-900"></p>
+                    </div>
+                </div>
+
+                <!-- Treatment Items -->
+                <div>
+                    <h4 class="text-sm font-medium text-gray-700 mb-2">Treatment Items</h4>
+                    <div class="border rounded-lg overflow-hidden">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Treatment</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Quantity</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Price</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Total</th>
+                                </tr>
+                            </thead>
+                            <tbody id="viewTreatmentItems" class="bg-white divide-y divide-gray-200">
+                                <!-- Treatment items will be inserted here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Totals -->
+                <div class="border-t pt-4">
+                    <div class="flex justify-between mb-2">
+                        <span class="text-gray-600">Subtotal:</span>
+                        <span id="viewSubtotal"></span>
+                    </div>
+                    <div class="flex justify-between mb-2">
+                        <span class="text-gray-600">Tax (10%):</span>
+                        <span id="viewTax"></span>
+                    </div>
+                    <div class="flex justify-between font-semibold text-lg">
+                        <span>Total:</span>
+                        <span id="viewTotal"></span>
+                    </div>
+                </div>
+
+                <!-- Notes -->
+                <div>
+                    <h4 class="text-sm font-medium text-gray-700">Notes</h4>
+                    <p id="viewNotes" class="text-gray-900"></p>
+                </div>
+
+                <!-- Actions -->
+                <div class="flex justify-end space-x-3 pt-4 border-t">
+                    <button onclick="printInvoice()" class="px-4 py-2 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300">
+                        <i class="fas fa-print mr-2"></i>Print
+                    </button>
+                    <button onclick="downloadInvoice()" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+                        <i class="fas fa-download mr-2"></i>Download PDF
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Invoice Modal -->
+    <div id="deleteInvoiceModal" class="hidden fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full">
+        <div class="relative top-20 mx-auto p-5 border w-[400px] shadow-lg rounded-md bg-white">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-medium text-gray-900">Delete Invoice</h3>
+                <button onclick="closeDeleteInvoiceModal()" class="text-gray-400 hover:text-gray-500">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="text-center">
+                <div class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-red-100 mb-4">
+                    <i class="fas fa-exclamation-triangle text-red-600 text-xl"></i>
+                </div>
+                <h3 class="text-lg font-medium text-gray-900 mb-2">Are you sure?</h3>
+                <p class="text-sm text-gray-500 mb-4">
+                    This action cannot be undone. This will permanently delete the invoice
+                    <span id="deleteInvoiceNumber" class="font-medium"></span>.
+                </p>
+                <div class="flex justify-end space-x-3">
+                    <button onclick="closeDeleteInvoiceModal()" class="px-4 py-2 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300">
+                        Cancel
+                    </button>
+                    <button onclick="confirmDeleteInvoice()" class="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700">
+                        Delete
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+        const sidebar = document.getElementById('sidebar');
+        const mainContent = document.querySelector('.flex-1');
+
+        mobileMenuToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (window.innerWidth < 768 && 
+                !sidebar.contains(e.target) && 
+                !mobileMenuToggle.contains(e.target)) {
+                sidebar.classList.remove('active');
+            }
+        });
+
+        // Add notification functions
+        function toggleNotifications() {
+            const dropdown = document.getElementById('notificationDropdown');
+            dropdown.classList.toggle('hidden');
+        }
+
+        function markAllAsRead() {
+            const notificationDot = document.querySelector('.fa-bell').nextElementSibling;
+            notificationDot.classList.add('hidden');
+        }
+
+        // Create Invoice Modal Functions
+        function openCreateInvoiceModal() {
+            document.getElementById('createInvoiceModal').classList.remove('hidden');
+            // Set default dates
+            const today = new Date().toISOString().split('T')[0];
+            const dueDate = new Date();
+            dueDate.setDate(dueDate.getDate() + 30);
+            document.querySelector('input[name="date"]').value = today;
+            document.querySelector('input[name="dueDate"]').value = dueDate.toISOString().split('T')[0];
+        }
+
+        function closeCreateInvoiceModal() {
+            document.getElementById('createInvoiceModal').classList.add('hidden');
+            document.getElementById('createInvoiceForm').reset();
+            // Reset treatment items to initial state
+            const treatmentItems = document.getElementById('treatmentItems');
+            treatmentItems.innerHTML = `
+                <div class="treatment-item grid grid-cols-12 gap-4 items-end">
+                    <div class="col-span-5">
+                        <select name="treatments[]" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="">Select Treatment</option>
+                            <option value="1">Dental Cleaning - $100</option>
+                            <option value="2">Root Canal - $800</option>
+                            <option value="3">Teeth Whitening - $300</option>
+                        </select>
+                    </div>
+                    <div class="col-span-2">
+                        <input type="number" name="quantities[]" value="1" min="1" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div class="col-span-3">
+                        <input type="number" name="prices[]" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Price">
+                    </div>
+                    <div class="col-span-2">
+                        <button type="button" onclick="removeTreatmentItem(this)" class="p-2 text-red-600 hover:bg-red-50 rounded-lg">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+            updateTotals();
+        }
+
+        function addTreatmentItem() {
+            const treatmentItems = document.getElementById('treatmentItems');
+            const newItem = treatmentItems.children[0].cloneNode(true);
+            // Reset values
+            newItem.querySelector('select').value = '';
+            newItem.querySelector('input[name="quantities[]"]').value = '1';
+            newItem.querySelector('input[name="prices[]"]').value = '';
+            treatmentItems.appendChild(newItem);
+        }
+
+        function removeTreatmentItem(button) {
+            const treatmentItems = document.getElementById('treatmentItems');
+            if (treatmentItems.children.length > 1) {
+                button.closest('.treatment-item').remove();
+                updateTotals();
+            }
+        }
+
+        function updateTotals() {
+            let subtotal = 0;
+            const items = document.querySelectorAll('.treatment-item');
+            items.forEach(item => {
+                const quantity = parseFloat(item.querySelector('input[name="quantities[]"]').value) || 0;
+                const price = parseFloat(item.querySelector('input[name="prices[]"]').value) || 0;
+                subtotal += quantity * price;
+            });
+            const tax = subtotal * 0.1;
+            const total = subtotal + tax;
+
+            document.getElementById('subtotal').textContent = `$${subtotal.toFixed(2)}`;
+            document.getElementById('tax').textContent = `$${tax.toFixed(2)}`;
+            document.getElementById('total').textContent = `$${total.toFixed(2)}`;
+        }
+
+        // Add event listeners for price updates
+        document.addEventListener('input', function(e) {
+            if (e.target.matches('input[name="quantities[]"], input[name="prices[]"]')) {
+                updateTotals();
+            }
+        });
+
+        // Form submission handler
+        document.getElementById('createInvoiceForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const invoiceData = {
+                patient: formData.get('patient'),
+                date: formData.get('date'),
+                dueDate: formData.get('dueDate'),
+                notes: formData.get('notes'),
+                items: []
+            };
+
+            // Collect treatment items
+            const treatments = formData.getAll('treatments[]');
+            const quantities = formData.getAll('quantities[]');
+            const prices = formData.getAll('prices[]');
+
+            for (let i = 0; i < treatments.length; i++) {
+                if (treatments[i] && quantities[i] && prices[i]) {
+                    invoiceData.items.push({
+                        treatment: treatments[i],
+                        quantity: quantities[i],
+                        price: prices[i]
+                    });
+                }
+            }
+
+            // Here you would typically send this data to your backend
+            console.log('New invoice data:', invoiceData);
+            
+            // Show success message and close modal
+            alert('Invoice created successfully!');
+            closeCreateInvoiceModal();
+        });
+
+        // View Invoice Modal Functions
+        function openViewInvoiceModal(invoiceId) {
+            // Here you would typically fetch the invoice data from your backend
+            // For now, we'll use sample data
+            const sampleInvoice = {
+                id: invoiceId,
+                number: 'INV-2024-001',
+                status: 'Paid',
+                patient: 'John Doe',
+                date: '2024-03-15',
+                dueDate: '2024-04-15',
+                items: [
+                    { treatment: 'Dental Cleaning', quantity: 1, price: 100 },
+                    { treatment: 'Teeth Whitening', quantity: 1, price: 300 }
+                ],
+                notes: 'Regular checkup and cleaning. Patient requested teeth whitening.'
+            };
+
+            // Populate the modal with invoice data
+            document.getElementById('viewInvoiceNumber').textContent = sampleInvoice.number;
+            document.getElementById('viewInvoiceStatus').textContent = sampleInvoice.status;
+            document.getElementById('viewPatientName').textContent = sampleInvoice.patient;
+            document.getElementById('viewInvoiceDate').textContent = new Date(sampleInvoice.date).toLocaleDateString();
+            document.getElementById('viewDueDate').textContent = new Date(sampleInvoice.dueDate).toLocaleDateString();
+            document.getElementById('viewNotes').textContent = sampleInvoice.notes;
+
+            // Populate treatment items
+            const treatmentItemsContainer = document.getElementById('viewTreatmentItems');
+            treatmentItemsContainer.innerHTML = '';
+            let subtotal = 0;
+
+            sampleInvoice.items.forEach(item => {
+                const total = item.quantity * item.price;
+                subtotal += total;
+
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${item.treatment}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${item.quantity}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">$${item.price.toFixed(2)}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">$${total.toFixed(2)}</td>
+                `;
+                treatmentItemsContainer.appendChild(row);
+            });
+
+            const tax = subtotal * 0.1;
+            const total = subtotal + tax;
+
+            document.getElementById('viewSubtotal').textContent = `$${subtotal.toFixed(2)}`;
+            document.getElementById('viewTax').textContent = `$${tax.toFixed(2)}`;
+            document.getElementById('viewTotal').textContent = `$${total.toFixed(2)}`;
+
+            // Show the modal
+            document.getElementById('viewInvoiceModal').classList.remove('hidden');
+        }
+
+        function closeViewInvoiceModal() {
+            document.getElementById('viewInvoiceModal').classList.add('hidden');
+        }
+
+        function printInvoice() {
+            // Create a temporary div for printing
+            const printContent = document.createElement('div');
+            printContent.innerHTML = `
+                <div class="p-8 max-w-4xl mx-auto">
+                    <div class="flex justify-between items-start mb-8">
+                        <div>
+                            <h1 class="text-2xl font-bold text-blue-600">DentalCare</h1>
+                            <p class="text-gray-600">123 Dental Street</p>
+                            <p class="text-gray-600">City, State 12345</p>
+                        </div>
+                        <div class="text-right">
+                            <h2 class="text-xl font-semibold">INVOICE</h2>
+                            <p class="text-gray-600">#${document.getElementById('viewInvoiceNumber').textContent}</p>
+                            <p class="text-gray-600">Date: ${document.getElementById('viewInvoiceDate').textContent}</p>
+                            <p class="text-gray-600">Due: ${document.getElementById('viewDueDate').textContent}</p>
+                        </div>
+                    </div>
+
+                    <div class="mb-8">
+                        <h3 class="text-lg font-semibold mb-2">Bill To:</h3>
+                        <p class="text-gray-900">${document.getElementById('viewPatientName').textContent}</p>
+                    </div>
+
+                    <table class="w-full mb-8">
+                        <thead>
+                            <tr class="border-b">
+                                <th class="text-left py-2">Treatment</th>
+                                <th class="text-right py-2">Quantity</th>
+                                <th class="text-right py-2">Price</th>
+                                <th class="text-right py-2">Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${document.getElementById('viewTreatmentItems').innerHTML}
+                        </tbody>
+                    </table>
+
+                    <div class="border-t pt-4">
+                        <div class="flex justify-end space-y-2">
+                            <div class="w-64">
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-gray-600">Subtotal:</span>
+                                    <span>${document.getElementById('viewSubtotal').textContent}</span>
+                                </div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-gray-600">Tax (10%):</span>
+                                    <span>${document.getElementById('viewTax').textContent}</span>
+                                </div>
+                                <div class="flex justify-between font-semibold text-lg">
+                                    <span>Total:</span>
+                                    <span>${document.getElementById('viewTotal').textContent}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8">
+                        <h3 class="text-lg font-semibold mb-2">Notes:</h3>
+                        <p class="text-gray-900">${document.getElementById('viewNotes').textContent}</p>
+                    </div>
+
+                    <div class="mt-12 text-center text-gray-600">
+                        <p>Thank you for choosing DentalCare!</p>
+                        <p class="mt-2">Please make payment within 30 days</p>
+                    </div>
+                </div>
+            `;
+
+            // Create a new window for printing
+            const printWindow = window.open('', '_blank');
+            printWindow.document.write(`
+                <html>
+                    <head>
+                        <title>Invoice ${document.getElementById('viewInvoiceNumber').textContent}</title>
+                        <script src="https://cdn.tailwindcss.com"><\/script>
+                        <style>
+                            @media print {
+                                body { margin: 0; padding: 0; }
+                                @page { margin: 1cm; }
+                            }
+                        </style>
+                    </head>
+                    <body>
+                        ${printContent.innerHTML}
+                        <script>
+                            window.onload = function() {
+                                window.print();
+                                window.onafterprint = function() {
+                                    window.close();
+                                };
+                            };
+                        <\/script>
+                    </body>
+                </html>
+            `);
+            printWindow.document.close();
+        }
+
+        function downloadInvoice() {
+            // Create a temporary div for PDF generation
+            const pdfContent = document.createElement('div');
+            pdfContent.innerHTML = `
+                <div class="p-8 max-w-4xl mx-auto">
+                    <div class="flex justify-between items-start mb-8">
+                        <div>
+                            <h1 class="text-2xl font-bold text-blue-600">DentalCare</h1>
+                            <p class="text-gray-600">123 Dental Street</p>
+                            <p class="text-gray-600">City, State 12345</p>
+                        </div>
+                        <div class="text-right">
+                            <h2 class="text-xl font-semibold">INVOICE</h2>
+                            <p class="text-gray-600">#${document.getElementById('viewInvoiceNumber').textContent}</p>
+                            <p class="text-gray-600">Date: ${document.getElementById('viewInvoiceDate').textContent}</p>
+                            <p class="text-gray-600">Due: ${document.getElementById('viewDueDate').textContent}</p>
+                        </div>
+                    </div>
+
+                    <div class="mb-8">
+                        <h3 class="text-lg font-semibold mb-2">Bill To:</h3>
+                        <p class="text-gray-900">${document.getElementById('viewPatientName').textContent}</p>
+                    </div>
+
+                    <table class="w-full mb-8">
+                        <thead>
+                            <tr class="border-b">
+                                <th class="text-left py-2">Treatment</th>
+                                <th class="text-right py-2">Quantity</th>
+                                <th class="text-right py-2">Price</th>
+                                <th class="text-right py-2">Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${document.getElementById('viewTreatmentItems').innerHTML}
+                        </tbody>
+                    </table>
+
+                    <div class="border-t pt-4">
+                        <div class="flex justify-end space-y-2">
+                            <div class="w-64">
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-gray-600">Subtotal:</span>
+                                    <span>${document.getElementById('viewSubtotal').textContent}</span>
+                                </div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-gray-600">Tax (10%):</span>
+                                    <span>${document.getElementById('viewTax').textContent}</span>
+                                </div>
+                                <div class="flex justify-between font-semibold text-lg">
+                                    <span>Total:</span>
+                                    <span>${document.getElementById('viewTotal').textContent}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8">
+                        <h3 class="text-lg font-semibold mb-2">Notes:</h3>
+                        <p class="text-gray-900">${document.getElementById('viewNotes').textContent}</p>
+                    </div>
+
+                    <div class="mt-12 text-center text-gray-600">
+                        <p>Thank you for choosing DentalCare!</p>
+                        <p class="mt-2">Please make payment within 30 days</p>
+                    </div>
+                </div>
+            `;
+
+            // Configure PDF options
+            const opt = {
+                margin: 1,
+                filename: `invoice-${document.getElementById('viewInvoiceNumber').textContent}.pdf`,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2 },
+                jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
+            };
+
+            // Generate and download PDF
+            html2pdf().set(opt).from(pdfContent).save();
+        }
+
+        // Update the view button click handlers in the table
+        document.querySelectorAll('.view-invoice-btn').forEach(button => {
+            button.onclick = function() {
+                const invoiceId = this.getAttribute('data-invoice-id');
+                openViewInvoiceModal(invoiceId);
+            };
+        });
+
+        // Delete Invoice Modal Functions
+        let currentDeleteInvoiceId = null;
+
+        function openDeleteInvoiceModal(invoiceId, invoiceNumber) {
+            currentDeleteInvoiceId = invoiceId;
+            document.getElementById('deleteInvoiceNumber').textContent = invoiceNumber;
+            document.getElementById('deleteInvoiceModal').classList.remove('hidden');
+        }
+
+        function closeDeleteInvoiceModal() {
+            document.getElementById('deleteInvoiceModal').classList.add('hidden');
+            currentDeleteInvoiceId = null;
+        }
+
+        function confirmDeleteInvoice() {
+            if (currentDeleteInvoiceId) {
+                // Here you would typically send a request to your backend to delete the invoice
+                console.log('Deleting invoice:', currentDeleteInvoiceId);
+                
+                // Remove the invoice row from the table
+                const row = document.querySelector(`[data-invoice-id="${currentDeleteInvoiceId}"]`).closest('tr');
+                row.remove();
+                
+                // Show success message
+                alert('Invoice deleted successfully!');
+                
+                // Close the modal
+                closeDeleteInvoiceModal();
+            }
+        }
+
+        // Download Invoice from List
+        function downloadInvoiceFromList(invoiceId) {
+            // Here you would typically fetch the invoice data from your backend
+            // For now, we'll use the same sample data as the view modal
+            const sampleInvoice = {
+                id: invoiceId,
+                number: `INV-2024-${String(invoiceId).padStart(3, '0')}`,
+                status: 'Paid',
+                patient: 'John Doe',
+                date: '2024-03-15',
+                dueDate: '2024-04-15',
+                items: [
+                    { treatment: 'Dental Cleaning', quantity: 1, price: 100 },
+                    { treatment: 'Teeth Whitening', quantity: 1, price: 300 }
+                ],
+                notes: 'Regular checkup and cleaning. Patient requested teeth whitening.'
+            };
+
+            // Create a temporary div for PDF generation
+            const pdfContent = document.createElement('div');
+            pdfContent.innerHTML = `
+                <div class="p-8 max-w-4xl mx-auto">
+                    <div class="flex justify-between items-start mb-8">
+                        <div>
+                            <h1 class="text-2xl font-bold text-blue-600">DentalCare</h1>
+                            <p class="text-gray-600">123 Dental Street</p>
+                            <p class="text-gray-600">City, State 12345</p>
+                        </div>
+                        <div class="text-right">
+                            <h2 class="text-xl font-semibold">INVOICE</h2>
+                            <p class="text-gray-600">#${sampleInvoice.number}</p>
+                            <p class="text-gray-600">Date: ${new Date(sampleInvoice.date).toLocaleDateString()}</p>
+                            <p class="text-gray-600">Due: ${new Date(sampleInvoice.dueDate).toLocaleDateString()}</p>
+                        </div>
+                    </div>
+
+                    <div class="mb-8">
+                        <h3 class="text-lg font-semibold mb-2">Bill To:</h3>
+                        <p class="text-gray-900">${sampleInvoice.patient}</p>
+                    </div>
+
+                    <table class="w-full mb-8">
+                        <thead>
+                            <tr class="border-b">
+                                <th class="text-left py-2">Treatment</th>
+                                <th class="text-right py-2">Quantity</th>
+                                <th class="text-right py-2">Price</th>
+                                <th class="text-right py-2">Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${sampleInvoice.items.map(item => `
+                                <tr class="border-b">
+                                    <td class="py-2">${item.treatment}</td>
+                                    <td class="text-right py-2">${item.quantity}</td>
+                                    <td class="text-right py-2">$${item.price.toFixed(2)}</td>
+                                    <td class="text-right py-2">$${(item.quantity * item.price).toFixed(2)}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+
+                    <div class="border-t pt-4">
+                        <div class="flex justify-end space-y-2">
+                            <div class="w-64">
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-gray-600">Subtotal:</span>
+                                    <span>$${sampleInvoice.items.reduce((sum, item) => sum + (item.quantity * item.price), 0).toFixed(2)}</span>
+                                </div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-gray-600">Tax (10%):</span>
+                                    <span>$${(sampleInvoice.items.reduce((sum, item) => sum + (item.quantity * item.price), 0) * 0.1).toFixed(2)}</span>
+                                </div>
+                                <div class="flex justify-between font-semibold text-lg">
+                                    <span>Total:</span>
+                                    <span>$${(sampleInvoice.items.reduce((sum, item) => sum + (item.quantity * item.price), 0) * 1.1).toFixed(2)}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8">
+                        <h3 class="text-lg font-semibold mb-2">Notes:</h3>
+                        <p class="text-gray-900">${sampleInvoice.notes}</p>
+                    </div>
+
+                    <div class="mt-12 text-center text-gray-600">
+                        <p>Thank you for choosing DentalCare!</p>
+                        <p class="mt-2">Please make payment within 30 days</p>
+                    </div>
+                </div>
+            `;
+
+            // Configure PDF options
+            const opt = {
+                margin: 1,
+                filename: `invoice-${sampleInvoice.number}.pdf`,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2 },
+                jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
+            };
+
+            // Generate and download PDF
+            html2pdf().set(opt).from(pdfContent).save();
+        }
+
+        // Update the table buttons
+        document.querySelectorAll('.view-invoice-btn').forEach(button => {
+            const invoiceId = button.getAttribute('data-invoice-id');
+            const row = button.closest('tr');
+            const invoiceNumber = row.querySelector('.font-medium').textContent;
+            
+            // Update download button
+            const downloadBtn = button.nextElementSibling;
+            downloadBtn.onclick = function() {
+                downloadInvoiceFromList(invoiceId);
+            };
+            
+            // Update delete button
+            const deleteBtn = downloadBtn.nextElementSibling;
+            deleteBtn.onclick = function() {
+                openDeleteInvoiceModal(invoiceId, invoiceNumber);
+            };
+        });
+    </script>
+</body>
+</html> 
